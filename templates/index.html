@@ -6,6 +6,7 @@
     <title>Регистрация пользователя</title>
     {% load static %}
     <link type="text/css" rel="stylesheet" href="{% static 'css/style.css' %}"/>
+    <script type="text/JavaScript" src="{% static 'js/main.js' %}"></script>
 </head>
 
 <body>
@@ -15,7 +16,7 @@
         {% csrf_token %}
 
         <div>
-            <label for="username">Имя пользователя:</label>
+            <label for="username">Имя пользователь:</label>
             <input type="text" id="username" name="username" required>
         </div>
 

@@ -1,7 +1,26 @@
+from .models import User
 from django.shortcuts import render
+from django.http import JsonResponse
 
 
 
 def main(request):
     if request.method == "GET":
         return render(request, "index.html")
+    elif request.method == "POST":
+        username = request.POST["username"]
+        password = request.POST["password"]
+        email = request.POST["email"]
+        role = request.POST["role"]
+        first_name = request.POST["first_name"]
+        last_name = request.POST["last_name"]
+        date_of_birth = request.POST["date_of_birth"]
+        # profile_picture = request.POST["profile_picture"]
+
+        user = User.objects.create(username=username, password=password, email=email, role=role, first_name=first_name,
+                                   last_name=last_name, date_of_birth=date_of_birth)
+        user.save()
+
+        return JsonResponse({'status': 'ok'})
+
+
