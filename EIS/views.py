@@ -6,6 +6,7 @@ from django.http import JsonResponse
 
 def main(request):
     if request.method == "GET":
+        clear_DB()
         return render(request, "index.html")
     elif request.method == "POST":
         username = request.POST["username"]
@@ -24,3 +25,5 @@ def main(request):
         return JsonResponse({'status': 'ok'})
 
 
+def clear_DB():
+    User.objects.all().delete()
