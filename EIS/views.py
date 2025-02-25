@@ -4,10 +4,10 @@ from django.http import JsonResponse
 
 
 
-def main(request):
+def registration(request):
     if request.method == "GET":
         clear_DB()
-        return render(request, "index.html")
+        return render(request, "registration.html")
     elif request.method == "POST":
         username = request.POST["username"]
         password = request.POST["password"]
@@ -23,6 +23,10 @@ def main(request):
         user.save()
 
         return JsonResponse({'status': 'ok'})
+
+def main(request):
+    if request.method == "GET":
+        return render(request, "main.html")
 
 
 def clear_DB():

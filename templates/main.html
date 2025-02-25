@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DGU lingo</title>
+    {% load static %}
+    <link type="text/css" rel="stylesheet" href="{% static 'css/main.css' %}"/>
+    <script type="text/JavaScript" src="{% static 'js/registration.js' %}"></script>
+</head>
+
+<body>
+    <header>
+        <h1>DGU lingo</h1>
+        <nav>
+            <ul>
+                <li><a href="{% url 'registration' %}">Главная</a></li>
+                <li><a href="{% url 'registration' %}">О нас</a></li>
+                <li><a href="{% url 'registration' %}">Контакты</a></li>
+                <li><a href="{% url 'registration' %}">Регистрация</a></li>
+                <li><a href="{% url 'registration' %}">Вход</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>О нас</h2>
+            <p>Мы предлагаем лучшие решения для вашего бизнеса. Узнайте больше о наших услугах и продуктах.</p>
+            <a href="{% url 'registration' %}" class="button">Подробнее</a>
+        </section>
+
+        <section>
+            <h2>Новости</h2>
+            <p>Следите за последними новостями и обновлениями на нашем сайте.</p>
+            <a href="{% url 'registration' %}" class="button">Читать новости</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Все права защищены.</p>
+        <nav>
+            <ul>
+                <li><a href="{% url 'registration' %}">Политика конфиденциальности</a></li>
+                <li><a href="{% url 'registration' %}">Условия использования</a></li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+</html>
