@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты</title>
+    {% load static %}
+    <link type="text/css" rel="stylesheet" href="{% static 'css/contacts.css' %}"/>
+</head>
+
+<body>
+    <header>
+        <h1>DGU lingo</h1>
+        <nav>
+            <ul>
+                <li><a href="{% url 'main' %}">Главная</a></li>
+                <li><a href="{% url 'main' %}?page=about_us">О нас</a></li>
+                <li><a href="{% url 'main' %}?page=contacts">Контакты</a></li>
+                <li><a href="{% url 'registration' %}">Регистрация</a></li>
+                <li><a href="{% url 'registration' %}">Вход</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Контакты</h2>
+        <p>Мы всегда рады общению с вами! Свяжитесь с нами любым удобным способом:</p>
+
+        <section>
+            <h3>Адрес</h3>
+            <p>123, Улица Пример, Город, Страна</p>
+        </section>
+
+        <section>
+            <h3>Телефон</h3>
+            <p>+1 (234) 567-890</p>
+        </section>
+
+        <section>
+            <h3>Электронная почта</h3>
+            <p><a href="mailto:info@example.com">info@example.com</a></p>
+        </section>
+
+        <section>
+            <h3>Форма обратной связи</h3>
+            <form method="POST">
+                {% csrf_token %}
+                <div>
+                    <label for="name">Имя:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div>
+                    <label for="email">Электронная почта:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div>
+                    <label for="message">Сообщение:</label>
+                    <textarea id="message" name="message" rows="4" required></textarea>
+                </div>
+                <button type="submit">Отправить</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Все права защищены.</p>
+        <nav>
+            <ul>
+                <li><a href="{% url 'main' %}?page=contacts">Политика конфиденциальности</a></li>
+                <li><a href="{% url 'main' %}?page=contacts">Условия использования</a></li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+</html>

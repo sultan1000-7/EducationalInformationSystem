@@ -24,5 +24,9 @@ function sendData(){
             'profile_picture': profile_picture
         })
     }).then(response => response.json())
-
+        .then(response => {
+            if (response.status === 'ok') {
+                console.log('data was send successfully')
+            }
+        })
 }
