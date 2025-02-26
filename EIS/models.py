@@ -19,3 +19,16 @@ class User(models.Model):
 
     def __str__(self):
         return f'{self.first_name} {self.last_name}'
+
+
+class Course(models.Model):
+    course_id = models.AutoField(primary_key=True)  # Уникальный идентификатор курса, автоматически увеличиваемое значение
+    title = models.CharField(max_length=255)  # Название курса
+    description = models.TextField()  # Описание курса
+    teacher = models.ForeignKey(User, on_delete=models.CASCADE, limit_choices_to={'role': 'teacher'})  # Преподаватель, ведущий курс (связь с таблицей Users)
+    category = models.CharField(max_length=100)  # Категория курса
+    created_at = models.DateTimeField(auto_now_add=True)  # Дата создания курса
+    updated_at = models.DateTimeField(auto_now=True)  # Дата последнего обновления курса
+
+    def __str__(self):
+        return self.title

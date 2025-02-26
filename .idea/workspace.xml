@@ -4,7 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Добавлены главная страница и меню регистрации" />
+    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Добавлены главная страница и меню регистрации">
+      <change afterPath="$PROJECT_DIR$/static/css/about_us.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/contacts.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/about_us.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/contacts.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EIS/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EIS/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EIS/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/main.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/main.html" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -16,8 +28,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="HTML File" />
         <option value="JavaScript File" />
+        <option value="HTML File" />
         <option value="CSS File" />
       </list>
     </option>
@@ -46,7 +58,9 @@
   &quot;associatedIndex&quot;: 8
 }</component>
   <component name="ProjectId" id="2rcmwhDl8A6gq83Ym3Wzks1dXcg" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -132,7 +146,8 @@
       <workItem from="1740417465803" duration="1562000" />
       <workItem from="1740477833018" duration="874000" />
       <workItem from="1740478727969" duration="1840000" />
-      <workItem from="1740482494064" duration="3424000" />
+      <workItem from="1740482494064" duration="3519000" />
+      <workItem from="1740582897800" duration="4193000" />
     </task>
     <task id="LOCAL-00001" summary="first">
       <option name="closed" value="true" />
@@ -214,7 +229,15 @@
       <option name="project" value="LOCAL" />
       <updated>1740485876518</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Добавлены главная страница и меню регистрации">
+      <option name="closed" value="true" />
+      <created>1740486090254</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1740486090254</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

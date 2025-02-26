@@ -21,6 +21,7 @@ from EIS import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.main, name='main'),
+    path('', views.redirect_to_main, name='redirect_to_main'),
+    path('main', views.main, name='main'),
     path('registration', views.registration, name='registration'),
 ]
