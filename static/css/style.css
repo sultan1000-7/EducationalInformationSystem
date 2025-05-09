@@ -200,3 +200,40 @@ header {
     background-color: #ffffff;
     color: rgb(30, 150, 237);
 }
+.user-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-icon img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid rgb(30, 150, 237);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-top: 10px;
+    padding: 10px;
+    z-index: 999;
+    min-width: 150px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.dropdown-menu form {
+    margin: 0;
+}
+.dropdown-menu button {
+    border: none;
+    margin-right: 10px;
+}
+.dropdown-menu button:hover {
+    background-color: #ffffff;
+    color: rgb(0, 80, 135);
+}

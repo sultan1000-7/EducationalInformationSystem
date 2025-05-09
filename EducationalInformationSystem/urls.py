@@ -24,5 +24,7 @@ urlpatterns = [
     path('', views.redirect_to_main, name='redirect_to_main'),
     path('main/', views.main, name='main'),
     path('registration/', views.registration, name='registration'),
-    path( 'login/', views.login, name='login')
+    path('ajax-login/', views.ajax_login, name='ajax_login'),
+    path('register/user', views.register_user, name='register_user'),
+    path('logout/', views.logout_view, name='logout'),
 ]

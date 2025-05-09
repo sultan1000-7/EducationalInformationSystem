@@ -4,33 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Добавлены главная страница и меню регистрации">
-      <change afterPath="$PROJECT_DIR$/static/css/register.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/style.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/img/bird_image.jpeg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/img/bird_love.jpeg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/img/logo.jpeg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/img/logo_name.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/img/photo.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/img/photo2.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/new_main.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/register.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/EducationalInformationSystem.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/EducationalInformationSystem.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_27_02_2025_19_45_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_27_02_2025_19_45__Changes_.xml" beforeDir="false" />
+    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EIS/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EIS/migrations/0001_initial.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/EIS/migrations/0002_course.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/EIS/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EIS/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/register.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/register.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/style.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/main.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static/js/registration.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/registration.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/registration.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/registration.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/register.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,6 +47,9 @@
     &quot;assignee&quot;: &quot;sultan1000-7&quot;
   }
 }</component>
+  <component name="GithubDefaultAccount">
+    <option name="defaultAccountId" value="d94dcc82-e212-4d8a-a778-a73832bb2821" />
+  </component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/sultan1000-7/EducationalInformationSystem.git&quot;,
@@ -73,34 +60,34 @@
   &quot;associatedIndex&quot;: 8
 }</component>
   <component name="ProjectId" id="2rcmwhDl8A6gq83Ym3Wzks1dXcg" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+  <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
-    &quot;Django Server.EducationalInformationSystem.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.pycharm.django.structure.promotion.once.per.project&quot;: &quot;true&quot;,
-    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;sultan&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/sulta/PycharmProjects/EducationalInformationSystem/static/img&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.pycharm.community.ide.impl.configuration.PythonContentEntriesConfigurable&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "Django Server.EducationalInformationSystem.executor": "Run",
+    "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.pycharm.django.structure.promotion.once.per.project": "true",
+    "django.template.preview.state": "SHOW_EDITOR_AND_PREVIEW",
+    "git-widget-placeholder": "sultan",
+    "last_opened_file_path": "C:/Users/sulta/PycharmProjects/EducationalInformationSystem/static/img",
+    "list.type.of.created.stylesheet": "CSS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\static\img" />
@@ -143,8 +130,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-PY-243.25659.43" />
-        <option value="bundled-python-sdk-181015f7ab06-4df51de95216-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-243.25659.43" />
+        <option value="bundled-js-predefined-d6986cc7102b-6a121458b545-JavaScript-PY-251.25410.122" />
+        <option value="bundled-python-sdk-880ecab49056-36ea0e71a18c-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-251.25410.122" />
       </set>
     </attachedChunks>
   </component>
@@ -177,7 +164,12 @@
       <workItem from="1746697403006" duration="1098000" />
       <workItem from="1746698519179" duration="1056000" />
       <workItem from="1746699615623" duration="443000" />
-      <workItem from="1746700073456" duration="6838000" />
+      <workItem from="1746700073456" duration="7490000" />
+      <workItem from="1746782875173" duration="28000" />
+      <workItem from="1746783815548" duration="38000" />
+      <workItem from="1746783914478" duration="60000" />
+      <workItem from="1746784093264" duration="79000" />
+      <workItem from="1746784187777" duration="14147000" />
     </task>
     <task id="LOCAL-00001" summary="first">
       <option name="closed" value="true" />
@@ -267,11 +259,30 @@
       <option name="project" value="LOCAL" />
       <updated>1740486090254</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке.">
+      <option name="closed" value="true" />
+      <created>1746708590477</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1746708590477</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="first" />
@@ -279,6 +290,7 @@
     <MESSAGE value="1.0" />
     <MESSAGE value="Регистрация полностью работает" />
     <MESSAGE value="Добавлены главная страница и меню регистрации" />
-    <option name="LAST_COMMIT_MESSAGE" value="Добавлены главная страница и меню регистрации" />
+    <MESSAGE value="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке." />
+    <option name="LAST_COMMIT_MESSAGE" value="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке." />
   </component>
 </project>

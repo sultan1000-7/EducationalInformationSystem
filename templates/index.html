@@ -16,8 +16,24 @@
         </div>
     </a>
     <div class="auth-buttons">
-        <button onclick="openLoginModal()">Вход</button>
-        <button onclick="window.location.href='/registration/'">Регистрация</button>
+        {% if user.is_authenticated %}
+            <div class="user-menu">
+                <div class="profile-icon" onclick="toggleDropdown()">
+                    <img src="{% static 'img/user.png' %}" alt="Профиль">
+                </div>
+                <div id="dropdownMenu" class="dropdown-menu">
+                     <button type="button">Уведомления</button>
+                    
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Выйти</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            <button onclick="openLoginModal()">Вход</button>
+            <button onclick="window.location.href='/registration/'">Регистрация</button>
+        {% endif %}
     </div>
 </header>
 <div class="main-content">
@@ -35,18 +51,19 @@
     <div class="modal-content">
         <span class="close" onclick="closeLoginModal()">&times;</span>
         <h2>Вход</h2>
-        <form method="post" action="{% url 'login' %}">
+        <form id="loginForm">
             {% csrf_token %}
             <label for="id_username">Имя пользователя:</label>
-            <input type="text" name="username" id="id_username" required>
+            <input type="text" name="username" id="login_username" required>
 
             <label for="id_password">Пароль:</label>
-            <input type="password" name="password" id="id_password" required>
+            <input type="password" name="password" id="login_password" required>
 
             <button type="submit">Войти</button>
+            <p id="loginError" style="color: red; text-align: center"></p>
         </form>
     </div>
 </div>
-<script type="text/javascript" src="{% static 'js/main.js' %}"></script>
+<script type="text/javascript" src="{% static 'js/main.js' %}?v=1"></script>
 </body>
 </html>

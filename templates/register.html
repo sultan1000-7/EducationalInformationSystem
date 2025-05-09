@@ -23,7 +23,7 @@
 <div class="main-content">
     <div class="left-section registration-form">
         <h2>Регистрация</h2>
-        <form method="post">
+        <form id="registerForm" method="post">
             {% csrf_token %}
             <div>
                 <label for="id_username">Имя пользователя:</label><br>
@@ -41,7 +41,7 @@
                 <label for="id_password2">Повторите пароль:</label><br>
                 <input type="password" name="password2" id="id_password2">
             </div>
-            <button id="submit-button" type="submit" onclick="sendData()">Зарегистрироваться</button>
+            <button id="submit-button" type="submit">Зарегистрироваться</button>
         </form>
     </div>
 </div>
@@ -49,15 +49,16 @@
     <div class="modal-content">
         <span class="close" onclick="closeLoginModal()">&times;</span>
         <h2>Вход</h2>
-        <form method="post" action="{% url 'login' %}">
+        <form id="loginForm">
             {% csrf_token %}
-            <label for="id_username">Имя пользователя:</label>
-            <input type="text" name="username" id="id_username" required>
+            <label for="login_username">Имя пользователя:</label>
+            <input type="text" name="username" id="login_username" required>
 
-            <label for="id_password">Пароль:</label>
-            <input type="password" name="password" id="id_password" required>
+            <label for="login_password">Пароль:</label>
+            <input type="password" name="password" id="login_password" required>
 
             <button type="submit">Войти</button>
+            <p id="loginError" style="color: red; text-align: center"></p>
         </form>
     </div>
 </div>

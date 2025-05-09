@@ -1,8 +1,16 @@
+console.log("registration.js загружен");
+
 function sendData() {
     let username = document.getElementById('id_username').value;
     let email = document.getElementById("id_email").value;
     let password1 = document.getElementById("id_password1").value;
     let password2 = document.getElementById("id_password2").value;
+
+    if (!username || !email || !password1 || !password2) {
+        alert("Пожалуйста, заполните все поля");
+        return;
+    }
+
     if (password1 !== password2) {
         alert("Пароли не совпадают");
         return;
@@ -24,7 +32,7 @@ function sendData() {
     // formData.append('date_of_birth', date_of_birth);
     // formData.append('profile_picture', profile_picture);
 
-    fetch('/registration', {
+    fetch('/register/user', {
         method: "POST",
         headers: {
             'X-CSRFToken': getCSRFToken()
@@ -34,6 +42,7 @@ function sendData() {
         .then(response => {
             if (response.status === 'ok') {
                 console.log('data was send successfully');
+                window.location.replace("/main/")
             } else {
                 alert(response.message || "Ошибка регистрации");
             }
@@ -62,3 +71,34 @@ window.onclick = function (event) {
         modal.style.display = 'none';
     }
 }
+
+document.getElementById('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const username = document.getElementById('login_username').value;
+    const password = document.getElementById('login_password').value;
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    fetch('/ajax-login/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': csrfToken
+        },
+        body: `username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
+    })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                window.location.replace("/main/");  // или перенаправить на другую страницу
+            } else {
+                document.getElementById('loginError').textContent = data.message;
+            }
+        })
+        .catch(error => console.error('Ошибка:', error));
+});
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault(); // ← ВАЖНО: отключает стандартную отправку формы
+    sendData();         // ← вызывает твою функцию отправки через fetch
+});

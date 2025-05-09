@@ -3,16 +3,67 @@ from django.shortcuts import render
 from django.http import JsonResponse
 from django.shortcuts import redirect
 from django.contrib.auth.models import User
+from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.csrf import ensure_csrf_cookie
+from django.views.decorators.http import require_POST, require_GET
+from django.contrib.auth import authenticate, login, logout
 
-def login(request):
-    if request.method == 'POST':
-        pass
+
+@require_POST
+def ajax_login(request):
+    username = request.POST.get('username')
+    password = request.POST.get('password')
+
+    user = authenticate(request, username=username, password=password)
+    if user is not None:
+        login(request, user)
+        return JsonResponse({'status': 'success', 'message': 'Вход выполнен'})
+    else:
+        return JsonResponse({'status': 'error', 'message': 'Неверный логин или пароль'})
+
+
+@require_POST
+@csrf_protect
+def register_user(request):
+    username = request.POST.get('username')
+    email = request.POST.get('email')
+    password1 = request.POST.get('password1')
+    password2 = request.POST.get('password2')
+
+    csrf_token = request.META.get("CSRF_COOKIE")
+    header_token = request.META.get("HTTP_X_CSRFTOKEN")
+
+    print("CSRF_TOKEN from cookie:", csrf_token)
+    print("CSRF_TOKEN from header:", header_token)
+
+    if not username or not email or not password1 or not password2:
+        return JsonResponse({'status': 'error', 'message': 'Пожалуйста, заполните все поля'})
+
+    if password1 != password2:
+        return JsonResponse({'status': 'error', 'message': 'Пароли не совпадают'})
+
+    if User.objects.filter(username=username).exists():
+        return JsonResponse({'status': 'error', 'message': 'Имя пользователя уже занято'})
+
+    if User.objects.filter(email=email).exists():
+        return JsonResponse({'status': 'error', 'message': 'Почта уже занята!'})
+
+    try:
+        user = User.objects.create_user(username=username, email=email, password=password1)
+        user.save()
+
+        UserProfile.objects.create(user=user)
+
+        # login(request, user)  # авторизация сразу после регистрации (по желанию)
+
+        return JsonResponse({'status': 'ok'})
+    except Exception as e:
+        return JsonResponse({'status': 'error', 'message': 'Ошибка регистрации: ' + str(e)})
+
 
 @ensure_csrf_cookie
 def registration(request):
     if request.method == "GET":
-        clear_DB()
         return render(request, "register.html")
     elif request.method == "POST":
         username = request.POST.get("username")
@@ -28,9 +79,9 @@ def registration(request):
 
         csrf_token = request.META.get("CSRF_COOKIE")
         header_token = request.META.get("HTTP_X_CSRFTOKEN")
+
         print("CSRF_TOKEN from cookie:", csrf_token)
         print("CSRF_TOKEN from header:", header_token)
-
 
         if password1 != password2:
             return JsonResponse({'status': 'error', 'message': 'Пароли не совпадают'})
@@ -58,19 +109,30 @@ def registration(request):
         profile.save()
 
         return JsonResponse({'status': 'ok'})
+    return JsonResponse({'status': 'error', 'message': 'Метод не поддерживается'}, status=405)
 
+
+@require_GET
+@ensure_csrf_cookie
 def main(request):
-    if request.method == "GET":
-        return render(request, "index.html")
+    if request.user.is_authenticated:
+        print("Пользователь вошёл в систему:", request.user.username)
+    else:
+        print("Гость")
+
+    return render(request, "index.html")
 
 
+@require_POST
+def logout_view(request):
+    logout(request)
+    return redirect('main')
+
+
+@require_GET
 def redirect_to_main(request):
-    if request.method == "GET":
-        return redirect("main")
-    elif request.method == "POST":
-        return JsonResponse({'statis' : 'invalid'})
+    return redirect("main")
 
 
 def clear_DB():
     User.objects.filter(is_staff=False, is_superuser=False).delete()
-
