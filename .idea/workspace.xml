@@ -4,18 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Добавлены главная страница и меню регистрации">
-      <change afterPath="$PROJECT_DIR$/static/css/about_us.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/contacts.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/about_us.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/contacts.html" afterDir="false" />
+    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EIS/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EIS/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EIS/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/main.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/main.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/register.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/register.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/main.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/js/registration.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/registration.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/register.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,44 +47,53 @@
     &quot;assignee&quot;: &quot;sultan1000-7&quot;
   }
 }</component>
+  <component name="GithubDefaultAccount">
+    <option name="defaultAccountId" value="d94dcc82-e212-4d8a-a778-a73832bb2821" />
+  </component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/sultan1000-7/EducationalInformationSystem&quot;,
-    &quot;accountId&quot;: &quot;acee5025-9506-455c-92ad-6810a6877626&quot;
+    &quot;url&quot;: &quot;https://github.com/sultan1000-7/EducationalInformationSystem.git&quot;,
+    &quot;accountId&quot;: &quot;d94dcc82-e212-4d8a-a778-a73832bb2821&quot;
   }
 }</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
   <component name="ProjectId" id="2rcmwhDl8A6gq83Ym3Wzks1dXcg" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+  <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
-    &quot;Django Server.EducationalInformationSystem.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.pycharm.django.structure.promotion.once.per.project&quot;: &quot;true&quot;,
-    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;1.0&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "Django Server.EducationalInformationSystem.executor": "Run",
+    "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.pycharm.django.structure.promotion.once.per.project": "true",
+    "django.template.preview.state": "SHOW_EDITOR_AND_PREVIEW",
+    "git-widget-placeholder": "sultan",
+    "last_opened_file_path": "C:/Users/sulta/PycharmProjects/EducationalInformationSystem/static/img",
+    "list.type.of.created.stylesheet": "CSS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\static\img" />
+      <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\static\css" />
+      <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\templates" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\sultan\PycharmProjects\EducationalInformationSystem" />
       <recent name="C:\Users\sultan\PycharmProjects\EducationalInformationSystem\templates" />
@@ -122,8 +130,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-deb605915726-JavaScript-PY-243.22562.220" />
-        <option value="bundled-python-sdk-0fc6c617c4bd-9a18a617cbe4-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-243.22562.220" />
+        <option value="bundled-js-predefined-d6986cc7102b-6a121458b545-JavaScript-PY-251.25410.122" />
+        <option value="bundled-python-sdk-880ecab49056-36ea0e71a18c-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-251.25410.122" />
       </set>
     </attachedChunks>
   </component>
@@ -148,6 +156,20 @@
       <workItem from="1740478727969" duration="1840000" />
       <workItem from="1740482494064" duration="3519000" />
       <workItem from="1740582897800" duration="4193000" />
+      <workItem from="1745661380955" duration="316000" />
+      <workItem from="1746356095726" duration="2300000" />
+      <workItem from="1746463197290" duration="208000" />
+      <workItem from="1746614028461" duration="11285000" />
+      <workItem from="1746646444535" duration="312000" />
+      <workItem from="1746697403006" duration="1098000" />
+      <workItem from="1746698519179" duration="1056000" />
+      <workItem from="1746699615623" duration="443000" />
+      <workItem from="1746700073456" duration="7490000" />
+      <workItem from="1746782875173" duration="28000" />
+      <workItem from="1746783815548" duration="38000" />
+      <workItem from="1746783914478" duration="60000" />
+      <workItem from="1746784093264" duration="79000" />
+      <workItem from="1746784187777" duration="14147000" />
     </task>
     <task id="LOCAL-00001" summary="first">
       <option name="closed" value="true" />
@@ -237,11 +259,30 @@
       <option name="project" value="LOCAL" />
       <updated>1740486090254</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке.">
+      <option name="closed" value="true" />
+      <created>1746708590477</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1746708590477</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="first" />
@@ -249,6 +290,7 @@
     <MESSAGE value="1.0" />
     <MESSAGE value="Регистрация полностью работает" />
     <MESSAGE value="Добавлены главная страница и меню регистрации" />
-    <option name="LAST_COMMIT_MESSAGE" value="Добавлены главная страница и меню регистрации" />
+    <MESSAGE value="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке." />
+    <option name="LAST_COMMIT_MESSAGE" value="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке." />
   </component>
 </project>
