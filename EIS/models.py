@@ -7,9 +7,10 @@ class UserProfile(models.Model):
         ('teacher', 'Teacher'),
     ]
     user = models.OneToOneField(User, on_delete=models.CASCADE)
+    middle_name = models.CharField(max_length=30, blank=True, null=True)
     role = models.CharField(max_length=10, choices=ROLE_CHOICES, blank=True, null=True)
     date_of_birth = models.DateField(blank=True, null=True)
-    profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, null=True)
+    profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, null=True, default='profile_pictures/default_profile_picture.jpg')
 
     def __str__(self):
         return f'{self.user.username} ({self.role})'

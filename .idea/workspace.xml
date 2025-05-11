@@ -4,18 +4,25 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке.">
-      <change beforePath="$PROJECT_DIR$/.idea/EducationalInformationSystem.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/EducationalInformationSystem.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Переделан вывод ошибок неправильно введеных данных на странице регистрации. Добавлен никнейм слева от профиля">
+      <change afterPath="$PROJECT_DIR$/EIS/forms.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/css/profile.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/js/profile.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/profile.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EIS/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EIS/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EIS/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EducationalInformationSystem/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/EducationalInformationSystem/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/register.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/register.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/profile_pictures/user.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/media/profile_pictures/user.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/profile_pictures/user.png" beforeDir="false" afterPath="$PROJECT_DIR$/media/profile_pictures/user.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/profile_pictures/user_7bElHyD.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/media/profile_pictures/user_7bElHyD.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/profile_pictures/user_lwcfeed.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/media/profile_pictures/user_lwcfeed.jpg" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/js/registration.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/registration.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/img/user.png" beforeDir="false" afterPath="$PROJECT_DIR$/static/img/user.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/register.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/registration.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/registration.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,9 +35,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="JavaScript File" />
         <option value="HTML File" />
         <option value="CSS File" />
+        <option value="JavaScript File" />
+        <option value="Python Script" />
       </list>
     </option>
   </component>
@@ -93,6 +101,7 @@
       <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\templates" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\media" />
       <recent name="C:\Users\sultan\PycharmProjects\EducationalInformationSystem" />
       <recent name="C:\Users\sultan\PycharmProjects\EducationalInformationSystem\templates" />
       <recent name="C:\Users\sultan\PycharmProjects\EducationalInformationSystem\static\css" />
@@ -170,7 +179,7 @@
       <workItem from="1746784093264" duration="79000" />
       <workItem from="1746784187777" duration="14147000" />
       <workItem from="1746866484276" duration="1235000" />
-      <workItem from="1746959494768" duration="1064000" />
+      <workItem from="1746959494768" duration="18276000" />
     </task>
     <task id="LOCAL-00001" summary="first">
       <option name="closed" value="true" />
@@ -268,7 +277,15 @@
       <option name="project" value="LOCAL" />
       <updated>1746708590477</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="Переделан вывод ошибок неправильно введеных данных на странице регистрации. Добавлен никнейм слева от профиля">
+      <option name="closed" value="true" />
+      <created>1746961315136</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1746961315136</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -292,6 +309,7 @@
     <MESSAGE value="Регистрация полностью работает" />
     <MESSAGE value="Добавлены главная страница и меню регистрации" />
     <MESSAGE value="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке." />
-    <option name="LAST_COMMIT_MESSAGE" value="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке." />
+    <MESSAGE value="Переделан вывод ошибок неправильно введеных данных на странице регистрации. Добавлен никнейм слева от профиля" />
+    <option name="LAST_COMMIT_MESSAGE" value="Переделан вывод ошибок неправильно введеных данных на странице регистрации. Добавлен никнейм слева от профиля" />
   </component>
 </project>

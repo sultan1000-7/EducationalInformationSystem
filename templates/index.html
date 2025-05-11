@@ -25,6 +25,10 @@
                     <img src="{% static 'img/user.png' %}" alt="Профиль">
                 </div>
                 <div id="dropdownMenu" class="dropdown-menu">
+                    <form method="get" action="{% url 'profile' %}">
+                        <button type="submit">Профиль</button>
+                    </form>
+
                     <button type="button">Уведомления</button>
 
                     <form method="post" action="{% url 'logout' %}">
