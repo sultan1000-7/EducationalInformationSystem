@@ -5,14 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке.">
-      <change afterPath="$PROJECT_DIR$/static/css/test_main.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/img/096fab_cee2471bb62d426188ff482617a99e98~mv2.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/test_main.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/EducationalInformationSystem.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/EducationalInformationSystem.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EducationalInformationSystem/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/EducationalInformationSystem/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EIS/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/register.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/register.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/js/registration.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/registration.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/register.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/registration.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/registration.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,7 +37,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="master" />
+        <entry key="$PROJECT_DIR$" value="sultan" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -45,20 +48,17 @@
     &quot;assignee&quot;: &quot;sultan1000-7&quot;
   }
 }</component>
-  <component name="GithubDefaultAccount">
-    <option name="defaultAccountId" value="acee5025-9506-455c-92ad-6810a6877626" />
-  </component>
   <component name="GithubPullRequestsUISettings"><![CDATA[{
   "selectedUrlAndAccountId": {
-    "url": "https://github.com/sultan1000-7/EducationalInformationSystem",
-    "accountId": "acee5025-9506-455c-92ad-6810a6877626"
+    "url": "https://github.com/sultan1000-7/EducationalInformationSystem.git",
+    "accountId": "d94dcc82-e212-4d8a-a778-a73832bb2821"
   }
 }]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
   <component name="ProjectId" id="2rcmwhDl8A6gq83Ym3Wzks1dXcg" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+  <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="ProjectViewState">
@@ -74,7 +74,7 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.pycharm.django.structure.promotion.once.per.project&quot;: &quot;true&quot;,
     &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;sultan&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;sultan-v2&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/sulta/PycharmProjects/EducationalInformationSystem/static/img&quot;,
     &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -109,6 +109,7 @@
         <env name="DJANGO_SETTINGS_MODULE" value="EducationalInformationSystem.settings" />
       </envs>
       <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.13" />
       <option name="WORKING_DIRECTORY" value="" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
@@ -128,8 +129,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-deb605915726-JavaScript-PY-243.22562.220" />
-        <option value="bundled-python-sdk-0fc6c617c4bd-9a18a617cbe4-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-243.22562.220" />
+        <option value="bundled-js-predefined-d6986cc7102b-6a121458b545-JavaScript-PY-251.25410.122" />
+        <option value="bundled-python-sdk-880ecab49056-36ea0e71a18c-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-251.25410.122" />
       </set>
     </attachedChunks>
   </component>
@@ -169,6 +170,7 @@
       <workItem from="1746784093264" duration="79000" />
       <workItem from="1746784187777" duration="14147000" />
       <workItem from="1746866484276" duration="1235000" />
+      <workItem from="1746959494768" duration="1064000" />
     </task>
     <task id="LOCAL-00001" summary="first">
       <option name="closed" value="true" />

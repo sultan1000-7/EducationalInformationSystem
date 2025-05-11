@@ -36,17 +36,28 @@ def register_user(request):
     print("CSRF_TOKEN from cookie:", csrf_token)
     print("CSRF_TOKEN from header:", header_token)
 
-    if not username or not email or not password1 or not password2:
-        return JsonResponse({'status': 'error', 'message': 'Пожалуйста, заполните все поля'})
+    errors = {}
 
-    if password1 != password2:
-        return JsonResponse({'status': 'error', 'message': 'Пароли не совпадают'})
+    if not username:
+        errors['username'] = 'Введите имя пользователя'
+    if not email:
+        errors['email'] = 'Введите email'
+    if not password1:
+        errors['password1'] = 'Введите пароль'
+    if not password2:
+        errors['password2'] = 'Повторите пароль'
+
+    if password1 and password2 and password1 != password2:
+        errors['password2'] = 'Пароли не совпадают'
 
     if User.objects.filter(username=username).exists():
-        return JsonResponse({'status': 'error', 'message': 'Имя пользователя уже занято'})
+        errors['username'] = 'Имя пользователя уже занято'
 
     if User.objects.filter(email=email).exists():
-        return JsonResponse({'status': 'error', 'message': 'Почта уже занята!'})
+        errors['email'] = 'Почта уже используется'
+
+    if errors:
+        return JsonResponse({'status': 'error', 'message': errors})
 
     try:
         user = User.objects.create_user(username=username, email=email, password=password1)
@@ -58,11 +69,13 @@ def register_user(request):
 
         return JsonResponse({'status': 'ok'})
     except Exception as e:
-        return JsonResponse({'status': 'error', 'message': 'Ошибка регистрации: ' + str(e)})
+        return JsonResponse({'status': 'error', 'message': str(e)})
 
 
 @ensure_csrf_cookie
 def registration(request):
+    if request.user.is_authenticated:
+        return redirect('main')
     if request.method == "GET":
         return render(request, "register.html")
     elif request.method == "POST":

@@ -1,20 +1,22 @@
 console.log("registration.js загружен");
 
 function sendData() {
+    clearErrors();
+
     let username = document.getElementById('id_username').value;
     let email = document.getElementById("id_email").value;
     let password1 = document.getElementById("id_password1").value;
     let password2 = document.getElementById("id_password2").value;
 
-    if (!username || !email || !password1 || !password2) {
-        alert("Пожалуйста, заполните все поля");
-        return;
-    }
-
-    if (password1 !== password2) {
-        alert("Пароли не совпадают");
-        return;
-    }
+    // if (!username || !email || !password1 || !password2) {
+    //     alert("Пожалуйста, заполните все поля");
+    //     return;
+    // }
+    //
+    // if (password1 !== password2) {
+    //     alert("Пароли не совпадают");
+    //     return;
+    // }
     // let role = document.getElementById("role").value;
     // let first_name = document.getElementById("first_name").value;
     // let last_name = document.getElementById("last_name").value;
@@ -44,7 +46,14 @@ function sendData() {
                 console.log('data was send successfully');
                 window.location.replace("/main/")
             } else {
-                alert(response.message || "Ошибка регистрации");
+                // response.message может быть как строкой, так и словарём с полями
+                if (typeof response.message === 'string') {
+                    // Общая ошибка, например: ошибка сервера
+                    alert(response.message);
+                } else {
+                    // message — объект вида {username: "...", email: "...", ...}
+                    displayErrors(response.message);
+                }
             }
         });
 }
@@ -64,6 +73,20 @@ function openLoginModal() {
 function closeLoginModal() {
     document.getElementById('loginModal').style.display = 'none';
 }
+
+function clearErrors() {
+    document.querySelectorAll(".error-message").forEach(el => el.textContent = '');
+}
+
+function displayErrors(errors) {
+    for (const [field, message] of Object.entries(errors)) {
+        const errorDiv = document.getElementById(`error-${field}`);
+        if (errorDiv) {
+            errorDiv.textContent = message;
+        }
+    }
+}
+
 
 window.onclick = function (event) {
     const modal = document.getElementById('loginModal');
@@ -98,7 +121,7 @@ document.getElementById('loginForm').addEventListener('submit', function (e) {
         .catch(error => console.error('Ошибка:', error));
 });
 
-document.getElementById("registerForm").addEventListener("submit", function(e) {
+document.getElementById("registerForm").addEventListener("submit", function (e) {
     e.preventDefault(); // ← ВАЖНО: отключает стандартную отправку формы
     sendData();         // ← вызывает твою функцию отправки через fetch
 });

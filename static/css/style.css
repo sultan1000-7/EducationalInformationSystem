@@ -68,6 +68,11 @@ header {
     max-height: 100px;
 }
 
+.auth-buttons {
+    display: flex;
+    align-items: center;
+}
+
 .auth-buttons button {
     margin-left: 15px;
     padding: 10px 20px;
@@ -200,10 +205,26 @@ header {
     background-color: #ffffff;
     color: rgb(30, 150, 237);
 }
+
+.user-name{
+    display: inline-block;
+    position: relative;
+    justify-items: center;
+}
+
+.username-display {
+    margin-right: 10px;
+    font-weight: bold;
+    font-size: 1em;
+    align-self: center;
+    color: rgb(30, 150, 237);
+}
 .user-menu {
     position: relative;
     display: inline-block;
 }
+
+
 
 .profile-icon img {
     width: 40px;
