@@ -53,7 +53,7 @@
             <input type="text" id="last_name" name="last_name" value="{{ user.last_name }}">
 
             <label for="middle_name">Отчество:</label>
-            <input type="text" id="middle_name" name="middle_name" value="{{ user.userprofile.middle_name }}">
+            <input type="text" id="middle_name" name="middle_name" value="{{ user.userprofile.middle_name|default:'' }}">
 
             <label for="date_of_birth">Дата рождения:</label>
             <input type="date" id="date_of_birth" name="date_of_birth"
@@ -94,6 +94,5 @@
 <div id="notification" class="notification hidden"></div>
 
 <script type="text/javascript" src="{% static 'js/profile.js' %}"></script>
-<script type="text/javascript" src="{% static 'js/main.js' %}?v=1"></script>
 </body>
 </html>

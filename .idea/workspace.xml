@@ -4,25 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Переделан вывод ошибок неправильно введеных данных на странице регистрации. Добавлен никнейм слева от профиля">
-      <change afterPath="$PROJECT_DIR$/EIS/forms.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/profile.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/js/profile.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/profile.html" afterDir="false" />
+    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/static/favicon.ico" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EIS/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/admin.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EIS/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EIS/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EducationalInformationSystem/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/EducationalInformationSystem/settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/profile_pictures/user.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/media/profile_pictures/user.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/profile_pictures/user.png" beforeDir="false" afterPath="$PROJECT_DIR$/media/profile_pictures/user.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/profile_pictures/user_7bElHyD.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/media/profile_pictures/user_7bElHyD.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/profile_pictures/user_lwcfeed.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/media/profile_pictures/user_lwcfeed.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/img/user.png" beforeDir="false" afterPath="$PROJECT_DIR$/static/img/user.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/media/profile_pictures/user.png" beforeDir="false" afterPath="$PROJECT_DIR$/media/profile_pictures/user.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/profile.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/profile.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/js/profile.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/profile.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/profile.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,12 +49,12 @@
     &quot;assignee&quot;: &quot;sultan1000-7&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/sultan1000-7/EducationalInformationSystem.git",
-    "accountId": "d94dcc82-e212-4d8a-a778-a73832bb2821"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/sultan1000-7/EducationalInformationSystem.git&quot;,
+    &quot;accountId&quot;: &quot;d94dcc82-e212-4d8a-a778-a73832bb2821&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
@@ -73,29 +66,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
-    &quot;Django Server.EducationalInformationSystem.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.pycharm.django.structure.promotion.once.per.project&quot;: &quot;true&quot;,
-    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;sultan-v2&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/sulta/PycharmProjects/EducationalInformationSystem/static/img&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "Django Server.EducationalInformationSystem.executor": "Run",
+    "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.pycharm.django.structure.promotion.once.per.project": "true",
+    "django.template.preview.state": "SHOW_EDITOR_AND_PREVIEW",
+    "git-widget-placeholder": "sultan-v2",
+    "last_opened_file_path": "C:/Users/sulta/PycharmProjects/EducationalInformationSystem/static",
+    "list.type.of.created.stylesheet": "CSS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\static" />
+      <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\media\profile_pictures" />
       <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\static\img" />
       <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\static\css" />
       <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\templates" />
@@ -179,7 +174,8 @@
       <workItem from="1746784093264" duration="79000" />
       <workItem from="1746784187777" duration="14147000" />
       <workItem from="1746866484276" duration="1235000" />
-      <workItem from="1746959494768" duration="18276000" />
+      <workItem from="1746959494768" duration="19020000" />
+      <workItem from="1747043100075" duration="8734000" />
     </task>
     <task id="LOCAL-00001" summary="first">
       <option name="closed" value="true" />
@@ -285,7 +281,15 @@
       <option name="project" value="LOCAL" />
       <updated>1746961315136</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="Сделана страница с профилем пользователя. Добавил в модель UserProfiles отчество у пользователей. Исправил конфликты в css.">
+      <option name="closed" value="true" />
+      <created>1746987339601</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1746987339601</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -310,6 +314,7 @@
     <MESSAGE value="Добавлены главная страница и меню регистрации" />
     <MESSAGE value="Изменена главная страница, страница регистрации и авторизации. Изменена модель пользователя. Исправлена ошибка с удалением суперпользователя. Добавлены проверки пароля как на фронте так и на бэке." />
     <MESSAGE value="Переделан вывод ошибок неправильно введеных данных на странице регистрации. Добавлен никнейм слева от профиля" />
-    <option name="LAST_COMMIT_MESSAGE" value="Переделан вывод ошибок неправильно введеных данных на странице регистрации. Добавлен никнейм слева от профиля" />
+    <MESSAGE value="Сделана страница с профилем пользователя. Добавил в модель UserProfiles отчество у пользователей. Исправил конфликты в css." />
+    <option name="LAST_COMMIT_MESSAGE" value="Сделана страница с профилем пользователя. Добавил в модель UserProfiles отчество у пользователей. Исправил конфликты в css." />
   </component>
 </project>

@@ -4,23 +4,42 @@ function saveProfileData() {
     const roleSelect = document.getElementById('role');
     const currentRole = roleSelect.getAttribute('data-original-role');
     const selectedRole = roleSelect.value;
+    console.log(currentRole);
+    console.log(selectedRole);
 
     // Если роль еще не выбрана и выбрана впервые
     if (!currentRole && selectedRole) {
         pendingRole = selectedRole;
+        console.log('pendipngRole = ' + pendingRole)
         showRoleConfirmationModal();
         return; // ждём подтверждения
     }
+
+    console.log('pendingRole is null')
 
     submitProfileForm(); // роль уже есть или не меняется
 }
 
 function showRoleConfirmationModal() {
-    document.getElementById('roleConfirmModal').classList.remove('hidden');
+    console.log('Open modal');
+    const modal = document.getElementById('roleConfirmModal');
+    if (modal) {
+        modal.classList.remove('hidden');
+        console.log('Modal shown!');
+    } else {
+        console.log('Modal element not found!');
+    }
 }
 
 function hideRoleConfirmationModal() {
-    document.getElementById('roleConfirmModal').classList.add('hidden');
+    console.log('Close modal');
+    const modal = document.getElementById('roleConfirmModal');
+    if (modal) {
+        modal.classList.add('hidden');
+        console.log('Modal hidden!');
+    } else {
+        console.log('Modal element not found!');
+    }
 }
 
 document.getElementById('confirmRoleChoice').addEventListener('click', () => {
@@ -58,18 +77,22 @@ function submitProfileForm(confirmedRole = null) {
         },
         body: formData
     })
-    .then(response => response.json())
-    .then(response => {
-        if (response.status === 'ok') {
-            showNotification('Профиль обновлён!');
-            if (confirmedRole) {
-                document.getElementById('role').disabled = true;
-                document.querySelector('.role-warning')?.remove();
+        .then(response => response.json())
+        .then(response => {
+            if (response.status === 'ok') {
+                showNotification('Профиль обновлён!');
+                if (confirmedRole) {
+                    document.getElementById('role').disabled = true;
+                    document.querySelector('.role-warning')?.remove();
+                }
+            } else {
+                showNotification('Ошибка при сохранении профиля');
             }
-        } else {
-            showNotification('Ошибка при сохранении профиля');
-        }
-    });
+        })
+        .catch(error => {
+            console.error('Ошибка при запросе:', error);
+            showNotification('Ошибка соединения с сервером');
+        });
 }
 
 function getCSRFToken() {
@@ -78,33 +101,6 @@ function getCSRFToken() {
         .split('; ')
         .find(row => row.startsWith(name + '='))
         ?.split('=')[1];
-}
-
-function saveProfile() {
-    let first_name = document.getElementById('first_name').value;
-    let last_name = document.getElementById('last_name').value;
-    let date_of_birth = document.getElementById('date_of_birth').value;
-
-    let formData = new FormData();
-    formData.append('first_name', first_name);
-    formData.append('last_name', last_name);
-    formData.append('date_of_birth', date_of_birth);
-
-    fetch('/profile/', {
-        method: 'POST',
-        headers: {
-            'X-CSRFToken': getCSRFToken()
-        },
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.status === 'ok') {
-            showNotification('Профиль обновлён!');
-        } else {
-            showNotification('Произошла ошибка!');
-        }
-    });
 }
 
 function showNotification(message) {
@@ -124,4 +120,9 @@ function showNotification(message) {
             notification.classList.add('hidden');
         }, 600); // Подождать завершения анимации
     }, 1500);
+}
+
+function toggleDropdown() {
+    const menu = document.getElementById("dropdownMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
 }

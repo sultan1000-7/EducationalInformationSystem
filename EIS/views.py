@@ -25,8 +25,8 @@ def ajax_login(request):
 @require_POST
 @csrf_protect
 def register_user(request):
-    username = request.POST.get('username')
-    email = request.POST.get('email')
+    username = request.POST.get('username').strip()
+    email = request.POST.get('email').strip()
     password1 = request.POST.get('password1')
     password2 = request.POST.get('password2')
 
@@ -106,11 +106,13 @@ def update_profile(request):
     if not user.is_authenticated:
         return JsonResponse({'status': 'error', 'message': 'Вы не авторизованы'}, status=403)
 
-    first_name = request.POST.get('first_name')
-    last_name = request.POST.get('last_name')
-    middle_name = request.POST.get('middle_name')
+    first_name = request.POST.get('first_name').strip()
+    last_name = request.POST.get('last_name').strip()
+    middle_name = request.POST.get('middle_name').strip()
     date_of_birth = request.POST.get('date_of_birth')
     role = request.POST.get('role')
+
+    print(f'MIDDLENAME IS CHANGE: {middle_name}')
 
     user.first_name = first_name
     user.last_name = last_name
