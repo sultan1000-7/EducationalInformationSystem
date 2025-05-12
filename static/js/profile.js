@@ -42,16 +42,6 @@ function hideRoleConfirmationModal() {
     }
 }
 
-document.getElementById('confirmRoleChoice').addEventListener('click', () => {
-    hideRoleConfirmationModal();
-    submitProfileForm(pendingRole);
-    pendingRole = null;
-});
-
-document.getElementById('cancelRoleChoice').addEventListener('click', () => {
-    hideRoleConfirmationModal();
-    pendingRole = null;
-});
 
 // Основная отправка
 function submitProfileForm(confirmedRole = null) {
@@ -71,11 +61,9 @@ function submitProfileForm(confirmedRole = null) {
     }
 
     fetch('/profile/update/', {
-        method: 'POST',
-        headers: {
+        method: 'POST', headers: {
             'X-CSRFToken': getCSRFToken()
-        },
-        body: formData
+        }, body: formData
     })
         .then(response => response.json())
         .then(response => {
@@ -84,6 +72,7 @@ function submitProfileForm(confirmedRole = null) {
                 if (confirmedRole) {
                     document.getElementById('role').disabled = true;
                     document.querySelector('.role-warning')?.remove();
+                    document.getElementById('role').setAttribute('data-original-role', confirmedRole);
                 }
             } else {
                 showNotification('Ошибка при сохранении профиля');
@@ -126,3 +115,29 @@ function toggleDropdown() {
     const menu = document.getElementById("dropdownMenu");
     menu.style.display = menu.style.display === "block" ? "none" : "block";
 }
+
+document.getElementById('confirmRoleChoice').addEventListener('click', () => {
+    hideRoleConfirmationModal();
+    submitProfileForm(pendingRole);
+    pendingRole = null;
+});
+
+document.getElementById('cancelRoleChoice').addEventListener('click', () => {
+    hideRoleConfirmationModal();
+    pendingRole = null;
+});
+
+document.getElementById('changeProfileImage').addEventListener('click', function() {
+    // Находим input для выбора файла
+    document.getElementById('profilePictureInput').click();
+});
+
+// Обработчик события выбора файла
+document.getElementById('profilePictureInput').addEventListener('change', function() {
+    // Проверяем, выбран ли файл
+    const file = this.files[0];
+    if (file) {
+        // Отправляем форму с выбранным изображением
+        document.getElementById('imageUploadForm').submit();
+    }
+});

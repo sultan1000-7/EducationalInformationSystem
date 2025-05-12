@@ -22,8 +22,8 @@
         <div class="user-menu">
             <div class="profile-icon" onclick="toggleDropdown()">
                 <img src="
-                        {% if user.userprofile.profile_picture %}
-                            {{ user.userprofile.profile_picture.url }}
+                        {% if profile_picture_url %}
+                            {{ profile_picture_url }}
                         {% else %}
                             {% static 'img/user.png' %}
                         {% endif %}" alt="Профиль">
@@ -53,7 +53,8 @@
             <input type="text" id="last_name" name="last_name" value="{{ user.last_name }}">
 
             <label for="middle_name">Отчество:</label>
-            <input type="text" id="middle_name" name="middle_name" value="{{ user.userprofile.middle_name|default:'' }}">
+            <input type="text" id="middle_name" name="middle_name"
+                   value="{{ user.userprofile.middle_name|default:'' }}">
 
             <label for="date_of_birth">Дата рождения:</label>
             <input type="date" id="date_of_birth" name="date_of_birth"
@@ -78,6 +79,26 @@
             </div>
 
             <button type="button" onclick="saveProfileData()">Сохранить</button>
+        </form>
+    </div>
+    <div class="right-section">
+        <h2>Изображение профиля</h2>
+        <div class="profile-image-container">
+            <img id="profileImage" src="
+            {% if profile_picture_url  %}
+                {{ profile_picture_url }}
+            {% else %}
+                {% static 'img/user.png' %}
+            {% endif %}" alt="Профиль" class="profile-image">
+            <button id="changeProfileImage" class="change-image-btn">Изменить изображение</button>
+        </div>
+
+        <!-- Форма для загрузки изображения -->
+        <form id="imageUploadForm" action="{% url 'update_profile_image' %}" method="post" enctype="multipart/form-data"
+              style="display: none;">
+            {% csrf_token %}
+            <input type="file" name="profile_picture" id="profilePictureInput" style="display: none;">
+            <button type="submit" style="display: none;">Сохранить</button>
         </form>
     </div>
 </div>

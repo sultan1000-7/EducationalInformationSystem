@@ -132,6 +132,57 @@ header {
     color: rgb(30, 150, 237);
 }
 
+/* ===== ПРАВАЯ СЕКЦИЯ (если используется) ===== */
+.right-section {
+    margin-right: 300px;
+    width: 40%;
+    text-align: center;
+    max-width: 400px;
+}
+.right-section h2 {
+    margin-bottom: 40px;
+}
+
+.profile-image-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-image {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgb(30, 150, 237);
+}
+
+.change-image-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    background-color: rgb(30, 150, 237);
+    color: white;
+    transition: 0.3s;
+    border: none;
+}
+
+.change-image-btn:hover {
+    background-color: #ffffff;
+    color: rgb(30, 150, 237);
+}
+
+#imageUploadForm {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+}
+
+#profilePictureInput {
+    margin-bottom: 10px;
+}
+
 /* ===== КАСТОМНЫЙ SELECT ===== */
 .custom-select {
     width: 100%;
@@ -255,19 +306,6 @@ header {
 #confirmRoleChoice:hover {
     background-color: #ffffff;
     color: red;
-}
-
-/* ===== ПРАВАЯ СЕКЦИЯ (если используется) ===== */
-.right-section {
-    margin-right: 300px;
-    width: 40%;
-    text-align: right;
-    max-width: 400px;
-}
-
-.right-section img {
-    max-width: 100%;
-    height: auto;
 }
 
 /* ===== ПРОФИЛЬ ИМЯ + АВАТАР ===== */

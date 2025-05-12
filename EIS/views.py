@@ -1,15 +1,20 @@
+import os
+
+from datetime import datetime
 from .models import UserProfile
 from django.shortcuts import render
+from .forms import ProfileImageForm
 from django.http import JsonResponse
 from django.shortcuts import redirect
 from django.contrib.auth.models import User
-from django.views.decorators.csrf import csrf_protect
-from django.views.decorators.csrf import ensure_csrf_cookie
-from django.views.decorators.http import require_POST, require_GET
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout
+from django.views.decorators.http import require_POST, require_GET
+from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 
 
 @require_POST
+@csrf_protect
 def ajax_login(request):
     username = request.POST.get('username')
     password = request.POST.get('password')
@@ -81,7 +86,6 @@ def registration(request):
     return render(request, "register.html")
 
 
-
 @require_GET
 @csrf_protect
 @ensure_csrf_cookie
@@ -89,13 +93,17 @@ def profile(request):
     if not request.user.is_authenticated:
         return redirect('registration')
 
-    return render(request, 'profile.html')
+    user_profile = request.user.userprofile
+    # Проверим, существует ли файл изображения
+    profile_picture_url = user_profile.profile_picture.url if os.path.exists(
+        user_profile.profile_picture.path) else None
+
+    return render(request, 'profile.html', {'profile_picture_url': profile_picture_url})
 
 
 @require_POST
 @csrf_protect
 def update_profile(request):
-
     csrf_token = request.META.get("CSRF_COOKIE")
     header_token = request.META.get("HTTP_X_CSRFTOKEN")
 
@@ -112,7 +120,23 @@ def update_profile(request):
     date_of_birth = request.POST.get('date_of_birth')
     role = request.POST.get('role')
 
-    print(f'MIDDLENAME IS CHANGE: {middle_name}')
+    # if date_of_birth:
+    #     try:
+    #         date_of_birth = datetime.strptime(date_of_birth, '%d.%m.%Y').date()
+    #     except ValueError:
+    #         return JsonResponse({'status': 'error', 'message': 'Неверный формат даты. Ожидается YYYY-MM-DD'},
+    #                             status=400)
+    # else:
+    #     date_of_birth = None
+
+    if date_of_birth == '':
+        date_of_birth = None
+
+    print(f'first_name: {first_name}')
+    print(f'last_name: {last_name}')
+    print(f'middle_name: {middle_name}')
+    print(f'date_of_birth: {date_of_birth}')
+    print(f'role: {role}')
 
     user.first_name = first_name
     user.last_name = last_name
@@ -128,14 +152,31 @@ def update_profile(request):
     return JsonResponse({'status': 'ok'})
 
 
+@require_POST
+@csrf_protect
+def update_profile_image(request):
+    if request.user.is_authenticated:
+        user_profile = request.user.userprofile
+        user_profile.profile_picture = request.FILES['profile_picture']
+        user_profile.save()
+        return redirect('profile')  # Перенаправление на страницу профиля
+    return None
+
+
 @require_GET
 @ensure_csrf_cookie
 def main(request):
     if request.user.is_authenticated:
         print("Пользователь вошёл в систему:", request.user.username)
+
+        user_profile = request.user.userprofile
+        # Проверим, существует ли файл изображения
+        profile_picture_url = user_profile.profile_picture.url if os.path.exists(user_profile.profile_picture.path) \
+            else None
+
+        return render(request, "index.html", {'profile_picture_url': profile_picture_url})
     else:
         print("Гость")
-
     return render(request, "index.html")
 
 

@@ -23,8 +23,8 @@
             <div class="user-menu">
                 <div class="profile-icon" onclick="toggleDropdown()">
                     <img src="
-                        {% if user.userprofile.profile_picture %}
-                            {{ user.userprofile.profile_picture.url }}
+                        {% if profile_picture_url %}
+                            {{ profile_picture_url }}
                         {% else %}
                             {% static 'img/user.png' %}
                         {% endif %}" alt="Профиль">

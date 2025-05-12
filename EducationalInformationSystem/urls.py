@@ -32,6 +32,7 @@ urlpatterns = [
     path('logout/', views.logout_view, name='logout'),
     path('profile/', views.profile, name='profile'),
     path('profile/update/', views.update_profile, name='update_profile'),
+    path('profile/update-image/', views.update_profile_image, name='update_profile_image'),
     path('favicon.ico', RedirectView.as_view(url='/static/favicon.ico')),
 ]
 
