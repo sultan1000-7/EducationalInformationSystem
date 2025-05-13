@@ -4,7 +4,8 @@
     {% load static %}
     <meta charset="UTF-8">
     <title>Профиль | DGU lingo</title>
-    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/cropper.min.css' %}"/>
 </head>
 <body>
 
@@ -85,7 +86,7 @@
         <h2>Изображение профиля</h2>
         <div class="profile-image-container">
             <img id="profileImage" src="
-            {% if profile_picture_url  %}
+            {% if profile_picture_url %}
                 {{ profile_picture_url }}
             {% else %}
                 {% static 'img/user.png' %}
@@ -100,6 +101,18 @@
             <input type="file" name="profile_picture" id="profilePictureInput" style="display: none;">
             <button type="submit" style="display: none;">Сохранить</button>
         </form>
+        <div id="imageCropModal" class="image-modal hidden">
+            <div class="image-modal-content">
+                <h3>Обрезка изображения</h3>
+                <div>
+                    <img id="imagePreview" style="max-width:100%; max-height:400px;"/>
+                </div>
+                <div style="margin-top: 20px;">
+                    <button id="cropConfirmBtn">Сохранить</button>
+                    <button onclick="closeCropModal()">Отмена</button>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 <div id="roleConfirmModal" class="modal hidden">
@@ -115,5 +128,6 @@
 <div id="notification" class="notification hidden"></div>
 
 <script type="text/javascript" src="{% static 'js/profile.js' %}"></script>
+<script type="text/javascript" src="{% static 'js/cropper.min.js' %}"></script>
 </body>
 </html>

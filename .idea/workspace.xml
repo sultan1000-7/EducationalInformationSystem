@@ -4,15 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Исправлена ошибка с изображением профиля по умолчанию. Исправлена ошибка с нерабочим модальным окном на странице профиля.">
+    <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Добавлена функция редактирование фото профиля. Исправлена ошибка с модальным окном. Исправлена ошибка с датой в профиле. Возникает ошибка с фото по умолчанию для старых пользователей.">
+      <change afterPath="$PROJECT_DIR$/static/css/cropper.min.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/js/cropper.min.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EIS/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/forms.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/EIS/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static/css/profile.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/profile.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static/js/profile.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/profile.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/profile.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -27,9 +26,9 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="HTML File" />
-        <option value="CSS File" />
-        <option value="JavaScript File" />
         <option value="Python Script" />
+        <option value="JavaScript File" />
+        <option value="CSS File" />
       </list>
     </option>
   </component>
@@ -81,7 +80,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable",
+    "settings.editor.selected.configurable": "settings.nodejs",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -94,10 +93,11 @@
       <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\templates" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\static\css" />
+      <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\static\js" />
       <recent name="C:\Users\sulta\PycharmProjects\EducationalInformationSystem\media" />
       <recent name="C:\Users\sultan\PycharmProjects\EducationalInformationSystem" />
       <recent name="C:\Users\sultan\PycharmProjects\EducationalInformationSystem\templates" />
-      <recent name="C:\Users\sultan\PycharmProjects\EducationalInformationSystem\static\css" />
     </key>
   </component>
   <component name="RunManager">
@@ -173,7 +173,9 @@
       <workItem from="1746784187777" duration="14147000" />
       <workItem from="1746866484276" duration="1235000" />
       <workItem from="1746959494768" duration="19020000" />
-      <workItem from="1747043100075" duration="18201000" />
+      <workItem from="1747043100075" duration="19535000" />
+      <workItem from="1747074552353" duration="1166000" />
+      <workItem from="1747126321798" duration="8102000" />
     </task>
     <task id="LOCAL-00001" summary="first">
       <option name="closed" value="true" />
@@ -295,7 +297,15 @@
       <option name="project" value="LOCAL" />
       <updated>1747054197249</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="Добавлена функция редактирование фото профиля. Исправлена ошибка с модальным окном. Исправлена ошибка с датой в профиле. Возникает ошибка с фото по умолчанию для старых пользователей.">
+      <option name="closed" value="true" />
+      <created>1747066369557</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1747066369557</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -322,6 +332,7 @@
     <MESSAGE value="Переделан вывод ошибок неправильно введеных данных на странице регистрации. Добавлен никнейм слева от профиля" />
     <MESSAGE value="Сделана страница с профилем пользователя. Добавил в модель UserProfiles отчество у пользователей. Исправил конфликты в css." />
     <MESSAGE value="Исправлена ошибка с изображением профиля по умолчанию. Исправлена ошибка с нерабочим модальным окном на странице профиля." />
-    <option name="LAST_COMMIT_MESSAGE" value="Исправлена ошибка с изображением профиля по умолчанию. Исправлена ошибка с нерабочим модальным окном на странице профиля." />
+    <MESSAGE value="Добавлена функция редактирование фото профиля. Исправлена ошибка с модальным окном. Исправлена ошибка с датой в профиле. Возникает ошибка с фото по умолчанию для старых пользователей." />
+    <option name="LAST_COMMIT_MESSAGE" value="Добавлена функция редактирование фото профиля. Исправлена ошибка с модальным окном. Исправлена ошибка с датой в профиле. Возникает ошибка с фото по умолчанию для старых пользователей." />
   </component>
 </project>

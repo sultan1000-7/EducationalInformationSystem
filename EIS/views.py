@@ -157,10 +157,14 @@ def update_profile(request):
 def update_profile_image(request):
     if request.user.is_authenticated:
         user_profile = request.user.userprofile
-        user_profile.profile_picture = request.FILES['profile_picture']
-        user_profile.save()
-        return redirect('profile')  # Перенаправление на страницу профиля
-    return None
+        image_file = request.FILES.get('profile_picture')
+        if image_file:
+            user_profile.profile_picture.save(image_file.name, image_file)
+            return JsonResponse({
+                'status': 'ok',
+                'image_url': user_profile.profile_picture.url
+            })
+    return redirect('main')  # Перенаправление на страницу профиля
 
 
 @require_GET
