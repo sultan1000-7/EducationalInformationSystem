@@ -39,13 +39,6 @@ img {
     display: block;
 }
 
-header {
-    display: inline;
-    text-align: right;
-    align-items: center;
-    padding: 30px 20px;
-}
-
 body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
@@ -56,6 +49,8 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 10px 30px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 .logo-section {
@@ -68,13 +63,18 @@ header {
     max-height: 100px;
 }
 
+.auth-buttons {
+    display: flex;
+    align-items: center;
+}
+
 .auth-buttons button {
     margin-left: 15px;
     padding: 10px 20px;
     font-family: COMIC SANS MS;
     font-size: 14px;
     cursor: pointer;
-    border: rgb(30, 150, 237) solid 1px;
+    border: 1px solid rgb(30, 150, 237);
     border-radius: 20px;
     background-color: #ffffff;
     color: rgb(30, 150, 237);
@@ -96,8 +96,8 @@ header {
 }
 
 .left-section {
-    width: 25%;
-    margin-left: 300px;
+    width: 35%;  /* Уменьшено, чтобы было больше места для правой секции */
+    margin-left: 50px;
 }
 
 .left-section h2 {
@@ -125,39 +125,41 @@ header {
 }
 
 .right-section {
-    margin-right: 300px;
+    margin-right: 50px;
     width: 40%;
     text-align: right;
-    max-width: 400px;
 }
 
 .right-section img {
     max-width: 100%;
     height: auto;
 }
+
 .modal {
     display: none;
     position: fixed;
     z-index: 999;
-    left: 0; top: 0;
-    width: 100%; height: 100%;
-    background-color: rgba(0,0,0,0.5);
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
     justify-content: center;
     align-items: center;
 }
 
-/* Содержимое окна */
 .modal-content {
     background-color: #fff;
     padding: 30px;
     border-radius: 20px;
     width: 90%;
     max-width: 400px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
     position: relative;
     text-align: left;
 }
-.modal-content h2{
+
+.modal-content h2 {
     text-align: center;
     margin-bottom: 20px;
 }
@@ -165,7 +167,8 @@ header {
 /* Крестик */
 .close {
     position: absolute;
-    top: 10px; right: 15px;
+    top: 10px;
+    right: 15px;
     font-size: 28px;
     font-weight: bold;
     color: #aaa;
@@ -200,6 +203,21 @@ header {
     background-color: #ffffff;
     color: rgb(30, 150, 237);
 }
+
+.user-name {
+    display: inline-block;
+    position: relative;
+    justify-items: center;
+}
+
+.username-display {
+    margin-right: 10px;
+    font-weight: bold;
+    font-size: 1em;
+    align-self: center;
+    color: rgb(30, 150, 237);
+}
+
 .user-menu {
     position: relative;
     display: inline-block;
@@ -224,16 +242,45 @@ header {
     padding: 10px;
     z-index: 999;
     min-width: 150px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
+
 .dropdown-menu form {
     margin: 0;
 }
+
 .dropdown-menu button {
     border: none;
     margin-right: 10px;
 }
+
 .dropdown-menu button:hover {
     background-color: #ffffff;
     color: rgb(0, 80, 135);
+}
+
+/* Стили для мобильных экранов */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+        padding: 30px;
+    }
+
+    .left-section, .right-section {
+        width: 100%;
+        margin: 0;
+    }
+
+    .logo-section img {
+        max-height: 80px;
+    }
+
+    .auth-buttons {
+        flex-direction: column;
+        margin-top: 20px;
+    }
+
+    .auth-buttons button {
+        margin: 5px 0;
+    }
 }

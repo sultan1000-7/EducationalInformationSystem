@@ -1,15 +1,18 @@
-from .models import UserProfile
-from django.shortcuts import render
-from django.http import JsonResponse
-from django.shortcuts import redirect
-from django.contrib.auth.models import User
-from django.views.decorators.csrf import csrf_protect
-from django.views.decorators.csrf import ensure_csrf_cookie
-from django.views.decorators.http import require_POST, require_GET
+import os
+
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
+from django.http import JsonResponse
+from django.shortcuts import redirect, render
+from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
+from django.views.decorators.http import require_POST, require_GET
+
+from .models import UserProfile
 
 
 @require_POST
+@csrf_protect
 def ajax_login(request):
     username = request.POST.get('username')
     password = request.POST.get('password')
@@ -25,8 +28,8 @@ def ajax_login(request):
 @require_POST
 @csrf_protect
 def register_user(request):
-    username = request.POST.get('username')
-    email = request.POST.get('email')
+    username = request.POST.get('username').strip()
+    email = request.POST.get('email').strip()
     password1 = request.POST.get('password1')
     password2 = request.POST.get('password2')
 
@@ -36,17 +39,28 @@ def register_user(request):
     print("CSRF_TOKEN from cookie:", csrf_token)
     print("CSRF_TOKEN from header:", header_token)
 
-    if not username or not email or not password1 or not password2:
-        return JsonResponse({'status': 'error', 'message': 'Пожалуйста, заполните все поля'})
+    errors = {}
 
-    if password1 != password2:
-        return JsonResponse({'status': 'error', 'message': 'Пароли не совпадают'})
+    if not username:
+        errors['username'] = 'Введите имя пользователя'
+    if not email:
+        errors['email'] = 'Введите email'
+    if not password1:
+        errors['password1'] = 'Введите пароль'
+    if not password2:
+        errors['password2'] = 'Повторите пароль'
+
+    if password1 and password2 and password1 != password2:
+        errors['password2'] = 'Пароли не совпадают'
 
     if User.objects.filter(username=username).exists():
-        return JsonResponse({'status': 'error', 'message': 'Имя пользователя уже занято'})
+        errors['username'] = 'Имя пользователя уже занято'
 
     if User.objects.filter(email=email).exists():
-        return JsonResponse({'status': 'error', 'message': 'Почта уже занята!'})
+        errors['email'] = 'Почта уже используется'
+
+    if errors:
+        return JsonResponse({'status': 'error', 'message': errors})
 
     try:
         user = User.objects.create_user(username=username, email=email, password=password1)
@@ -54,62 +68,90 @@ def register_user(request):
 
         UserProfile.objects.create(user=user)
 
-        # login(request, user)  # авторизация сразу после регистрации (по желанию)
+        login(request, user)  # авторизация сразу после регистрации (по желанию)
 
         return JsonResponse({'status': 'ok'})
     except Exception as e:
-        return JsonResponse({'status': 'error', 'message': 'Ошибка регистрации: ' + str(e)})
+        return JsonResponse({'status': 'error', 'message': str(e)})
 
 
+@require_GET
 @ensure_csrf_cookie
 def registration(request):
-    if request.method == "GET":
-        return render(request, "register.html")
-    elif request.method == "POST":
-        username = request.POST.get("username")
-        email = request.POST.get("email")
-        password1 = request.POST.get("password1")
-        password2 = request.POST.get("password2")
+    if request.user.is_authenticated:
+        return redirect('main')
 
-        role = request.POST.get("role")
-        first_name = request.POST.get("first_name")
-        last_name = request.POST.get("last_name")
-        date_of_birth = request.POST.get("date_of_birth")
-        profile_picture = request.FILES.get("profile_picture")
+    return render(request, "register.html")
 
-        csrf_token = request.META.get("CSRF_COOKIE")
-        header_token = request.META.get("HTTP_X_CSRFTOKEN")
 
-        print("CSRF_TOKEN from cookie:", csrf_token)
-        print("CSRF_TOKEN from header:", header_token)
+@require_GET
+@csrf_protect
+@ensure_csrf_cookie
+@login_required(login_url='registration')
+def profile(request):
+    user_profile = request.user.userprofile
+    # Проверим, существует ли файл изображения
+    profile_picture_url = user_profile.profile_picture.url if os.path.exists(
+        user_profile.profile_picture.path) else None
 
-        if password1 != password2:
-            return JsonResponse({'status': 'error', 'message': 'Пароли не совпадают'})
+    return render(request, 'profile.html', {'profile_picture_url': profile_picture_url})
 
-        if User.objects.filter(username=username).exists():
-            return JsonResponse({'status': 'error', 'message': 'Пользователь уже существует'})
 
-        user = User.objects.create_user(
-            username=username,
-            email=email,
-            password=password1,
-            first_name=first_name or "",
-            last_name=last_name or ""
-        )
+@require_POST
+@csrf_protect
+def update_profile(request):
+    csrf_token = request.META.get("CSRF_COOKIE")
+    header_token = request.META.get("HTTP_X_CSRFTOKEN")
 
-        user.save()
+    print("CSRF_TOKEN from cookie:", csrf_token)
+    print("CSRF_TOKEN from header:", header_token)
 
-        profile = UserProfile.objects.create(
-            user=user,
-            role=role,
-            date_of_birth=date_of_birth,
-            profile_picture=profile_picture
-        )
+    user = request.user
+    if not user.is_authenticated:
+        return JsonResponse({'status': 'error', 'message': 'Вы не авторизованы'}, status=403)
 
-        profile.save()
+    first_name = request.POST.get('first_name').strip()
+    last_name = request.POST.get('last_name').strip()
+    middle_name = request.POST.get('middle_name').strip()
+    date_of_birth = request.POST.get('date_of_birth')
+    role = request.POST.get('role')
 
-        return JsonResponse({'status': 'ok'})
-    return JsonResponse({'status': 'error', 'message': 'Метод не поддерживается'}, status=405)
+    if date_of_birth == '':
+        date_of_birth = None
+
+    print(f'first_name: {first_name}')
+    print(f'last_name: {last_name}')
+    print(f'middle_name: {middle_name}')
+    print(f'date_of_birth: {date_of_birth}')
+    print(f'role: {role}')
+
+    user.first_name = first_name
+    user.last_name = last_name
+    user.save()
+
+    profile = user.userprofile
+    profile.middle_name = middle_name
+    if not profile.role and role:
+        profile.role = role
+    profile.date_of_birth = date_of_birth
+    profile.save()
+
+    return JsonResponse({'status': 'ok'})
+
+
+@require_POST
+@csrf_protect
+def update_profile_image(request):
+    if request.user.is_authenticated:
+        user_profile = request.user.userprofile
+        image_file = request.FILES.get('profile_picture')
+        if image_file:
+            user_profile.profile_picture.save(image_file.name, image_file)
+            return JsonResponse({
+                'status': 'ok',
+                'image_url': user_profile.profile_picture.url
+            })
+    return redirect('main')  # Перенаправление на страницу профиля
 
 
 @require_GET
@@ -117,9 +159,15 @@ def registration(request):
 def main(request):
     if request.user.is_authenticated:
         print("Пользователь вошёл в систему:", request.user.username)
+
+        user_profile = request.user.userprofile
+        # Проверим, существует ли файл изображения
+        profile_picture_url = user_profile.profile_picture.url if os.path.exists(user_profile.profile_picture.path) \
+            else None
+
+        return render(request, "index.html", {'profile_picture_url': profile_picture_url})
     else:
         print("Гость")
-
     return render(request, "index.html")
 
 

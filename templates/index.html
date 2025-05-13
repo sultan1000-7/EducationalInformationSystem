@@ -17,13 +17,25 @@
     </a>
     <div class="auth-buttons">
         {% if user.is_authenticated %}
+            <div class="user-name" id="userName">
+                <span class="username-display">{{ user.username }}</span>
+            </div>
             <div class="user-menu">
                 <div class="profile-icon" onclick="toggleDropdown()">
-                    <img src="{% static 'img/user.png' %}" alt="Профиль">
+                    <img src="
+                        {% if profile_picture_url %}
+                            {{ profile_picture_url }}
+                        {% else %}
+                            {% static 'img/user.png' %}
+                        {% endif %}" alt="Профиль">
                 </div>
                 <div id="dropdownMenu" class="dropdown-menu">
-                     <button type="button">Уведомления</button>
-                    
+                    <form method="get" action="{% url 'profile' %}">
+                        <button type="submit">Профиль</button>
+                    </form>
+
+                    <button type="button">Уведомления</button>
+
                     <form method="post" action="{% url 'logout' %}">
                         {% csrf_token %}
                         <button type="submit">Выйти</button>
