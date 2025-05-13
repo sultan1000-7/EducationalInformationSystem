@@ -158,8 +158,12 @@ document.getElementById('cropConfirmBtn').addEventListener('click', function (e)
             width: 300,
             height: 300
         }).toBlob(function (blob) {
+            const originalFile = document.getElementById('profilePictureInput').files[0];
+            const extension = originalFile.name.split('.').pop();
+            const filename = `profile_${Date.now()}.${extension}`;
+
             const formData = new FormData();
-            formData.append('profile_picture', blob);
+            formData.append('profile_picture', blob, filename);
 
             fetch('/profile/update-image/', {
                 method: 'POST',

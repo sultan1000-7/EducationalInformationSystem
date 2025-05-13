@@ -1,16 +1,14 @@
 import os
 
-from datetime import datetime
-from .models import UserProfile
-from django.shortcuts import render
-from .forms import ProfileImageForm
-from django.http import JsonResponse
-from django.shortcuts import redirect
-from django.contrib.auth.models import User
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout
-from django.views.decorators.http import require_POST, require_GET
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
+from django.http import JsonResponse
+from django.shortcuts import redirect, render
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
+from django.views.decorators.http import require_POST, require_GET
+
+from .models import UserProfile
 
 
 @require_POST
@@ -89,10 +87,8 @@ def registration(request):
 @require_GET
 @csrf_protect
 @ensure_csrf_cookie
+@login_required(login_url='registration')
 def profile(request):
-    if not request.user.is_authenticated:
-        return redirect('registration')
-
     user_profile = request.user.userprofile
     # Проверим, существует ли файл изображения
     profile_picture_url = user_profile.profile_picture.url if os.path.exists(
@@ -119,15 +115,6 @@ def update_profile(request):
     middle_name = request.POST.get('middle_name').strip()
     date_of_birth = request.POST.get('date_of_birth')
     role = request.POST.get('role')
-
-    # if date_of_birth:
-    #     try:
-    #         date_of_birth = datetime.strptime(date_of_birth, '%d.%m.%Y').date()
-    #     except ValueError:
-    #         return JsonResponse({'status': 'error', 'message': 'Неверный формат даты. Ожидается YYYY-MM-DD'},
-    #                             status=400)
-    # else:
-    #     date_of_birth = None
 
     if date_of_birth == '':
         date_of_birth = None
