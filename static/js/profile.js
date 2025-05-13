@@ -1,4 +1,6 @@
+let cropper = null;
 let pendingRole = null;
+
 
 function saveProfileData() {
     const roleSelect = document.getElementById('role');
@@ -116,6 +118,74 @@ function toggleDropdown() {
     menu.style.display = menu.style.display === "block" ? "none" : "block";
 }
 
+function openCropModal(imageSrc) {
+    const modal = document.getElementById('imageCropModal');
+    const image = document.getElementById('imagePreview');
+
+    image.src = imageSrc;
+    modal.classList.remove('hidden');
+
+    image.onload = () => {
+        if (cropper) cropper.destroy();
+        cropper = new Cropper(image, {
+            aspectRatio: 1,
+            viewMode: 1,
+            dragMode: 'move',
+            movable: true,
+            zoomable: true,
+            rotatable: false,
+            scalable: false,
+            cropBoxResizable: true,
+            cropBoxMovable: false
+        });
+    };
+}
+
+function closeCropModal() {
+    const modal = document.getElementById('imageCropModal');
+    modal.classList.add('hidden');
+    if (cropper) {
+        cropper.destroy();
+        cropper = null;
+    }
+}
+
+document.getElementById('cropConfirmBtn').addEventListener('click', function (e) {
+    e.preventDefault(); // ⛔ Не даём кнопке отправить форму по умолчанию
+
+    if (cropper) {
+        cropper.getCroppedCanvas({
+            width: 300,
+            height: 300
+        }).toBlob(function (blob) {
+            const formData = new FormData();
+            formData.append('profile_picture', blob);
+
+            fetch('/profile/update-image/', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': getCSRFToken()
+                }
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'ok') {
+                        showNotification('Фото успешно обновлено!');
+                        document.getElementById('profileImage').src = data.image_url;
+                    } else {
+                        showNotification('Ошибка при обновлении изображения');
+                    }
+                    closeCropModal();
+                })
+                .catch(() => {
+                    showNotification('Ошибка соединения с сервером');
+                    closeCropModal();
+                });
+        });
+    }
+});
+
 document.getElementById('confirmRoleChoice').addEventListener('click', () => {
     hideRoleConfirmationModal();
     submitProfileForm(pendingRole);
@@ -127,17 +197,20 @@ document.getElementById('cancelRoleChoice').addEventListener('click', () => {
     pendingRole = null;
 });
 
-document.getElementById('changeProfileImage').addEventListener('click', function() {
+document.getElementById('changeProfileImage').addEventListener('click', function () {
     // Находим input для выбора файла
     document.getElementById('profilePictureInput').click();
 });
 
 // Обработчик события выбора файла
-document.getElementById('profilePictureInput').addEventListener('change', function() {
+document.getElementById('profilePictureInput').addEventListener('change', function () {
     // Проверяем, выбран ли файл
     const file = this.files[0];
     if (file) {
-        // Отправляем форму с выбранным изображением
-        document.getElementById('imageUploadForm').submit();
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            openCropModal(e.target.result);
+        };
+        reader.readAsDataURL(file);
     }
 });
