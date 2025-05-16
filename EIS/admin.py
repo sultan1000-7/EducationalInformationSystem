@@ -8,5 +8,6 @@ class UserProfileAdmin(admin.ModelAdmin):
     list_filter = ('role',)  # Фильтрация по роли
 
 admin.site.register(Course)
+admin.site.register(Category)
 
 

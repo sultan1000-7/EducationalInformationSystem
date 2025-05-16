@@ -32,6 +32,7 @@ window.addEventListener("click", function (e) {
 
 document.getElementById('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
+    document.getElementById('loginError').textContent = ""
 
     const username = document.getElementById('login_username').value;
     const password = document.getElementById('login_password').value;

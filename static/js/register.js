@@ -1,4 +1,4 @@
-console.log("registration.js загружен");
+console.log("register.js загружен");
 
 function sendData() {
     clearErrors();
@@ -77,6 +77,8 @@ window.onclick = function (event) {
 
 document.getElementById('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
+
+    document.getElementById('loginError').textContent = ""
 
     const username = document.getElementById('login_username').value;
     const password = document.getElementById('login_password').value;

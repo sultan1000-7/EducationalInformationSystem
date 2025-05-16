@@ -1,35 +1,3 @@
-/* ===== СБРОС ===== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body, button, input, textarea {
-    font-family: 'Segoe UI', sans-serif;
-}
-
-ul, ol {
-    list-style: none;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button, input, select, textarea {
-    border: none;
-    outline: none;
-    background: none;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
 /* ===== ОСНОВНОЕ ===== */
 body {
     margin: 0;
@@ -84,6 +52,25 @@ header {
     align-items: center;
     padding: 60px 30px;
     background-color: #ffffff;
+}
+
+.main-nav .nav-link {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-right: 15px;
+    font-family: COMIC SANS MS, sans-serif;
+    font-size: 14px;
+    color: rgb(30, 150, 237);
+    border: 1px solid rgb(30, 150, 237);
+    border-radius: 20px;
+    background-color: #ffffff;
+    transition: background-color 0.3s, color 0.3s;
+    cursor: pointer;
+}
+
+.main-nav .nav-link:hover {
+    background-color: rgb(30, 150, 237);
+    color: white;
 }
 
 /* ===== ПРОФИЛЬ (левая часть) ===== */

@@ -6,6 +6,7 @@
     <title>Профиль | DGU lingo</title>
     <link rel="stylesheet" href="{% static 'css/profile.css' %}"/>
     <link rel="stylesheet" href="{% static 'css/cropper.min.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/reset.css' %}"/>
 </head>
 <body>
 
@@ -16,6 +17,9 @@
             <img src="{% static 'img/logo_name.png' %}" alt="Название" class="head-logo-name">
         </div>
     </a>
+    <nav class="main-nav">
+        <a href="{% url 'courses' %}" class="nav-link">Перейти к курсам</a>
+    </nav>
     <div class="auth-buttons">
         <div class="user-name" id="userName">
             <span class="username-display">{{ user.username }}</span>

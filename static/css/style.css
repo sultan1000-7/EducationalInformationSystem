@@ -1,49 +1,11 @@
-/* Обнуление отступов и границ */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* Наследуем шрифты */
-body, button, input, textarea {
-    font-family: inherit;
-}
-
-/* Удаляем стандартный стиль списков */
-ul, ol {
-    list-style: none;
-}
-
-/* Убираем оформление у ссылок */
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-/* Выравнивание по baseline и обнуление границ у форм */
-button, input, select, textarea {
-    border: none;
-    outline: none;
-    background: none;
-}
-
-/* Убираем курсив у адресов и курсора у кода */
-address, em {
-    font-style: normal;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
+/* =====ОСНОВНАЯ ВЕРСТКА===== */
 
 body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
 }
 
+/* ===== Шапка сайта ===== */
 header {
     display: flex;
     justify-content: space-between;
@@ -53,6 +15,7 @@ header {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
+/* Логотип */
 .logo-section {
     display: flex;
     align-items: center;
@@ -63,6 +26,7 @@ header {
     max-height: 100px;
 }
 
+/* ===== Кнопки авторизации ===== */
 .auth-buttons {
     display: flex;
     align-items: center;
@@ -71,7 +35,7 @@ header {
 .auth-buttons button {
     margin-left: 15px;
     padding: 10px 20px;
-    font-family: COMIC SANS MS;
+    font-family: COMIC SANS MS, serif;
     font-size: 14px;
     cursor: pointer;
     border: 1px solid rgb(30, 150, 237);
@@ -86,6 +50,7 @@ header {
     background-color: rgb(30, 150, 237);
 }
 
+/* ===== Основной контент ===== */
 .main-content {
     display: flex;
     justify-content: space-between;
@@ -95,8 +60,11 @@ header {
     background-color: #ffffff;
 }
 
+/* ====СЕКЦИЯ "О НАС"==== */
+
+/* Левая колонка */
 .left-section {
-    width: 35%;  /* Уменьшено, чтобы было больше места для правой секции */
+    width: 35%;
     margin-left: 50px;
 }
 
@@ -124,6 +92,7 @@ header {
     background-color: #ffffff;
 }
 
+/* Правая колонка */
 .right-section {
     margin-right: 50px;
     width: 40%;
@@ -134,6 +103,8 @@ header {
     max-width: 100%;
     height: auto;
 }
+
+/* =====МОДАЛЬНОЕ ОКНО===== */
 
 .modal {
     display: none;
@@ -148,6 +119,7 @@ header {
     align-items: center;
 }
 
+/* Содержимое модального окна */
 .modal-content {
     background-color: #fff;
     padding: 30px;
@@ -164,7 +136,7 @@ header {
     margin-bottom: 20px;
 }
 
-/* Крестик */
+/* Кнопка закрытия (крестик) */
 .close {
     position: absolute;
     top: 10px;
@@ -179,7 +151,7 @@ header {
     color: #000;
 }
 
-/* Поля ввода */
+/* Поля ввода в модалке */
 .modal-content input {
     width: 100%;
     padding: 10px;
@@ -203,6 +175,8 @@ header {
     background-color: #ffffff;
     color: rgb(30, 150, 237);
 }
+
+/* ====ПРОФИЛЬ: ИМЯ + АВАТАР==== */
 
 .user-name {
     display: inline-block;
@@ -231,6 +205,7 @@ header {
     border: 2px solid rgb(30, 150, 237);
 }
 
+/* Выпадающее меню профиля */
 .dropdown-menu {
     display: none;
     position: absolute;
@@ -259,14 +234,16 @@ header {
     color: rgb(0, 80, 135);
 }
 
-/* Стили для мобильных экранов */
+/* ======ДАПТИВНОСТЬ======= */
+
 @media (max-width: 768px) {
     .main-content {
         flex-direction: column;
         padding: 30px;
     }
 
-    .left-section, .right-section {
+    .left-section,
+    .right-section {
         width: 100%;
         margin: 0;
     }

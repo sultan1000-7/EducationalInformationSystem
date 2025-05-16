@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Курсы | DGU lingo</title>
+    <link rel="stylesheet" href="{% static 'css/courses.css' %}">
+    <link rel="stylesheet" href="{% static 'css/reset.css' %}">
+</head>
+<body>
+
+<header>
+    <a href="{% url 'main' %}">
+        <div class="logo-section">
+            <img src="{% static 'img/logo.jpeg' %}" alt="Логотип" class="head-logo">
+            <img src="{% static 'img/logo_name.png' %}" alt="Название" class="head-logo-name">
+        </div>
+    </a>
+    <div class="auth-buttons">
+        <div class="user-name" id="userName">
+            <span class="username-display">{{ user.username }}</span>
+        </div>
+        <div class="user-menu">
+            <div class="profile-icon" onclick="toggleDropdown()">
+                <img src="
+                    {% if profile_picture_url %}
+                        {{ profile_picture_url }}
+                    {% else %}
+                        {% static 'img/user.png' %}
+                    {% endif %}" alt="Профиль">
+            </div>
+            <div id="dropdownMenu" class="dropdown-menu">
+                <form method="get" action="{% url 'profile' %}">
+                    <button type="submit">Профиль</button>
+                </form>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Выйти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="course-page">
+    <section class="course-intro">
+        <h1>Доступные курсы</h1>
+        <p>Выберите курс и начните обучение прямо сейчас!</p>
+        {% if user_profile and user_profile.role == 'teacher' %}
+            <div style="text-align: center; padding: 0 60px 20px;">
+                <a href="{% url 'add_course' %}" class="start-button">Добавить курс</a>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="course-list">
+        {% for course in courses %}
+            <div class="course-card">
+                <div class="card-content">
+                    <img src="{{ course.course_picture.url }}"
+                         alt="Изображение курса">
+                    <h3>{{ course.title }}</h3>
+                    <p>{{ course.description|truncatewords:15 }}</p>
+                </div>
+                <a class="start-button">Перейти</a>
+            </div>
+        {% empty %}
+            <p>Пока нет доступных курсов.</p>
+        {% endfor %}
+    </section>
+</main>
+
+<script src="{% static 'js/courses.js' %}"></script>
+</body>
+</html>

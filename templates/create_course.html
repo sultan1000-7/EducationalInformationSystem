@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Создать курс | DGU lingo</title>
+    <link rel="stylesheet" href="{% static 'css/reset.css' %}">
+    <link rel="stylesheet" href="{% static 'css/create_course.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cropper.min.css' %}"/>
+</head>
+<body>
+
+<header>
+    <a href="{% url 'main' %}">
+        <div class="logo-section">
+            <img src="{% static 'img/logo.jpeg' %}" alt="Логотип" class="head-logo">
+            <img src="{% static 'img/logo_name.png' %}" alt="Название" class="head-logo-name">
+        </div>
+    </a>
+    <nav class="main-nav">
+        <a href="{% url 'courses' %}" class="nav-link">Назад к курсам</a>
+    </nav>
+</header>
+
+<div class="main-content">
+    <!-- Левая часть -->
+    <div class="left-section">
+        <h2>Создание курса</h2>
+        <form method="post" enctype="multipart/form-data" id="createCourseForm">
+            {% csrf_token %}
+
+            <label for="title">Название курса</label>
+            <input type="text" name="title" id="title" required>
+
+            <label for="description">Описание курса</label>
+            <textarea name="description" id="description" required></textarea>
+
+            <div class="category-wrapper">
+                <label for="category-input">Категории</label>
+
+                <div class="category-label-help">
+                    <button type="button" class="help-icon" onclick="toggleCategoryHelp()">?</button>
+                    <div id="category-help-text" class="help-text hidden">
+                        Введите одну или несколько категорий. После каждой нажимайте Enter или ставьте запятую.
+                        <br><br>
+                        Например: <i>Грамматика, Лексика, Аудирование</i>
+                    </div>
+                </div>
+
+                <!-- Контейнер тегов -->
+                <div id="category-tags" class="tags-container"></div>
+
+                <!-- Поле для ввода -->
+                <input type="text" id="category-input" placeholder="Введите категории и нажмите Enter">
+
+                <!-- Скрытое поле, которое будет отправляться -->
+                <input type="hidden" name="categories" id="categories-hidden">
+
+                <!-- Кнопка добавления категории вручную -->
+                <button type="button" class="add-category-btn" onclick="addCategory()">Добавить категорию</button>
+            </div>
+
+            <div class="button-wrapper">
+                <button type="submit">Создать курс</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script type="text/javascript" src="{% static 'js/create_course.js' %}"></script>
+<script type="text/javascript" src="{% static 'js/cropper.min.js' %}"></script>
+</body>
+</html>

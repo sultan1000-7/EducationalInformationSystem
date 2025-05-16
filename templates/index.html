@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% load static %}
     <link type="text/css" rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link type="text/css" rel="stylesheet" href="{% static 'css/reset.css' %}">
     <title>DGU lingo</title>
 </head>
 <body>
@@ -44,7 +45,7 @@
             </div>
         {% else %}
             <button onclick="openLoginModal()">Вход</button>
-            <button onclick="window.location.href='/registration/'">Регистрация</button>
+            <button onclick="window.location.href='/register/'">Регистрация</button>
         {% endif %}
     </div>
 </header>
@@ -53,7 +54,7 @@
         <h2>О нас</h2>
         <p>Мы предлагаем инновационные решения в сфере онлайн-обучения, делая процесс простым и увлекательным для
             каждого.</p>
-        <button>Узнать больше</button>
+        <button onclick="window.location.href='{% url 'courses' %}'">Перейти к курсам</button>
     </div>
     <div class="right-section">
         <img src="{% static 'img/bird_image.jpeg' %}" alt="Главное изображение">

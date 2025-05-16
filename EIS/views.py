@@ -8,7 +8,7 @@ from django.shortcuts import redirect, render
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from django.views.decorators.http import require_POST, require_GET
 
-from .models import UserProfile
+from .models import UserProfile, Course
 
 
 @require_POST
@@ -77,7 +77,7 @@ def register_user(request):
 
 @require_GET
 @ensure_csrf_cookie
-def registration(request):
+def register(request):
     if request.user.is_authenticated:
         return redirect('main')
 
@@ -87,7 +87,7 @@ def registration(request):
 @require_GET
 @csrf_protect
 @ensure_csrf_cookie
-@login_required(login_url='registration')
+@login_required(login_url='register')
 def profile(request):
     user_profile = request.user.userprofile
     # Проверим, существует ли файл изображения
@@ -129,12 +129,12 @@ def update_profile(request):
     user.last_name = last_name
     user.save()
 
-    profile = user.userprofile
-    profile.middle_name = middle_name
-    if not profile.role and role:
-        profile.role = role
-    profile.date_of_birth = date_of_birth
-    profile.save()
+    user_profile = user.userprofile
+    user_profile.middle_name = middle_name
+    if not user_profile.role and role:
+        user_profile.role = role
+    user_profile.date_of_birth = date_of_birth
+    user_profile.save()
 
     return JsonResponse({'status': 'ok'})
 
@@ -180,6 +180,37 @@ def logout_view(request):
 @require_GET
 def redirect_to_main(request):
     return redirect("main")
+
+
+@require_GET
+@ensure_csrf_cookie
+def courses(request):
+    profile_picture_url = None
+    user_profile = None
+
+    if request.user.is_authenticated:
+        try:
+            user_profile = request.user.userprofile
+        except UserProfile.DoesNotExist:
+            return redirect('main')  # или создавай профиль автоматически
+
+        # Проверка, существует ли путь к изображению
+        if user_profile.profile_picture and os.path.exists(user_profile.profile_picture.path):
+            profile_picture_url = user_profile.profile_picture.url
+
+    # Получаем все курсы
+    course_list = Course.objects.all()
+
+    return render(request, "courses.html", {
+        'courses': course_list,
+        'profile_picture_url': profile_picture_url,
+        'user_profile': user_profile,
+    })
+
+@require_GET
+@ensure_csrf_cookie
+def add_course(request):
+    return render(request,'create_course.html')
 
 
 def clear_DB():
