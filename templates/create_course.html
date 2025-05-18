@@ -22,50 +22,77 @@
     </nav>
 </header>
 
-<div class="main-content">
-    <!-- Левая часть -->
-    <div class="left-section">
-        <h2>Создание курса</h2>
-        <form method="post" enctype="multipart/form-data" id="createCourseForm">
-            {% csrf_token %}
+<div class="page-wrapper">
+    <!-- Левая секция: форма -->
+    <div class="box-section">
+        <div class="left-section">
+            <h2>Создание курса</h2>
+            <form method="post" enctype="multipart/form-data" id="createCourseForm">
+                {% csrf_token %}
 
-            <label for="title">Название курса</label>
-            <input type="text" name="title" id="title" required>
+                <label for="title">Название курса</label>
+                <input type="text" name="title" id="title" required>
 
-            <label for="description">Описание курса</label>
-            <textarea name="description" id="description" required></textarea>
+                <label for="description">Описание курса</label>
+                <textarea name="description" id="description" required></textarea>
 
-            <div class="category-wrapper">
-                <label for="category-input">Категории</label>
+                <div class="category-wrapper">
+                    <label for="category-input">Категории</label>
 
-                <div class="category-label-help">
-                    <button type="button" class="help-icon" onclick="toggleCategoryHelp()">?</button>
-                    <div id="category-help-text" class="help-text hidden">
-                        Введите одну или несколько категорий. После каждой нажимайте Enter или ставьте запятую.
-                        <br><br>
-                        Например: <i>Грамматика, Лексика, Аудирование</i>
+                    <div class="category-label-help">
+                        <button type="button" class="help-icon" onclick="toggleCategoryHelp()">?</button>
+                        <div id="category-help-text" class="help-text hidden">
+                            Введите одну или несколько категорий. После каждой нажимайте Enter или ставьте запятую.
+                            <br>
+                            Например: <i>Грамматика, Лексика, Аудирование</i>
+                        </div>
                     </div>
+
+                    <div id="category-tags" class="tags-container"></div>
+                    <input type="text" id="category-input" placeholder="Введите категории и нажмите Enter">
+                    <input type="hidden" name="categories" id="categories-hidden">
                 </div>
+                
+                <input type="file" id="courseImageInput" accept="image/*" style="display:none;">
 
-                <!-- Контейнер тегов -->
-                <div id="category-tags" class="tags-container"></div>
+                <div class="button-wrapper">
+                    <button type="submit" class="action-btn">Создать курс</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-                <!-- Поле для ввода -->
-                <input type="text" id="category-input" placeholder="Введите категории и нажмите Enter">
-
-                <!-- Скрытое поле, которое будет отправляться -->
-                <input type="hidden" name="categories" id="categories-hidden">
-
-                <!-- Кнопка добавления категории вручную -->
-                <button type="button" class="add-category-btn" onclick="addCategory()">Добавить категорию</button>
+    <!-- Правая секция: изображение -->
+    <div class="box-section">
+        <div class="right-section">
+            <h2>Обложка курса</h2>
+            <div class="course-image-container">
+                <img id="courseImagePreview"  src="{% static 'img/placeholder-course.png' %}" alt="Обложка курса">
+                <div class="button-wrapper">
+                    <button id="changeCourseImage" class="action-btn">Загрузить изображение</button>
+                </div>
             </div>
 
-            <div class="button-wrapper">
-                <button type="submit">Создать курс</button>
-            </div>
-        </form>
+            <form id="courseImageUploadForm" style="display:none;">
+                <input type="file" id="courseImageInput" accept="image/*" style="display:none;">
+            </form>
+        </div>
     </div>
 </div>
+
+<!-- Модальное окно обрезки -->
+<div id="courseImageCropModal" class="image-modal hidden">
+    <div class="image-modal-content">
+        <h3>Обрезка изображения курса</h3>
+        <img id="courseImageCropPreview" style="max-width:100%; max-height:400px;"/>
+        <div class="modal-buttons">
+            <button id="confirmCourseCrop" class="action-btn">Сохранить</button>
+            <button type="button" onclick="closeCourseCropModal()" class="action-btn">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<div id="notification" class="notification hidden"></div>
 <script type="text/javascript" src="{% static 'js/create_course.js' %}"></script>
 <script type="text/javascript" src="{% static 'js/cropper.min.js' %}"></script>
 </body>

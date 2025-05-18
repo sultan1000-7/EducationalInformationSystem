@@ -33,8 +33,11 @@ urlpatterns = [
     path('profile/', views.profile, name='profile'),
     path('profile/update/', views.update_profile, name='update_profile'),
     path('profile/update-image/', views.update_profile_image, name='update_profile_image'),
-    path( 'main/courses/', views.courses, name='courses'),
+    path('main/courses/', views.courses, name='courses'),
     path('main/courses/add/', views.add_course, name='add_course'),
+    path('main/courses/add/category-autocomplete/', views.category_autocomplete, name='category_autocomplete'),
+    path('main/courses/check-category/', views.check_category , name='check_category'),
+    path('main/courses/add/create-course/', views.create_course, name='create_course'),
     path('favicon.ico', RedirectView.as_view(url='/static/favicon.ico')),
 ]
 

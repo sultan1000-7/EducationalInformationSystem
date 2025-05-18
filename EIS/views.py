@@ -8,7 +8,7 @@ from django.shortcuts import redirect, render
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from django.views.decorators.http import require_POST, require_GET
 
-from .models import UserProfile, Course
+from .models import UserProfile, Course, Category
 
 
 @require_POST
@@ -90,11 +90,8 @@ def register(request):
 @login_required(login_url='register')
 def profile(request):
     user_profile = request.user.userprofile
-    # Проверим, существует ли файл изображения
-    profile_picture_url = user_profile.profile_picture.url if os.path.exists(
-        user_profile.profile_picture.path) else None
 
-    return render(request, 'profile.html', {'profile_picture_url': profile_picture_url})
+    return render(request, 'profile.html', {'user_profile': user_profile})
 
 
 @require_POST
@@ -161,11 +158,8 @@ def main(request):
         print("Пользователь вошёл в систему:", request.user.username)
 
         user_profile = request.user.userprofile
-        # Проверим, существует ли файл изображения
-        profile_picture_url = user_profile.profile_picture.url if os.path.exists(user_profile.profile_picture.path) \
-            else None
 
-        return render(request, "index.html", {'profile_picture_url': profile_picture_url})
+        return render(request, "index.html", {'user_profile': user_profile})
     else:
         print("Гость")
     return render(request, "index.html")
@@ -207,10 +201,79 @@ def courses(request):
         'user_profile': user_profile,
     })
 
+
 @require_GET
 @ensure_csrf_cookie
+@login_required(login_url='register')
 def add_course(request):
-    return render(request,'create_course.html')
+    return render(request, 'create_course.html')
+
+@require_POST
+@csrf_protect
+@login_required
+def create_course(request):
+    csrf_token = request.META.get("CSRF_COOKIE")
+    header_token = request.META.get("HTTP_X_CSRFTOKEN")
+
+    print("CSRF_TOKEN from cookie:", csrf_token)
+    print("CSRF_TOKEN from header:", header_token)
+
+    title = request.POST.get('title')
+    description = request.POST.get('description')
+    category_names = request.POST.get('categories', '').split(',')
+    image_file = request.FILES.get('course_image')
+
+    course = Course.objects.create(
+        title=title,
+        description=description,
+        teacher=request.user.userprofile,
+    )
+
+    if image_file:
+        course.course_picture.save(image_file.name, image_file)
+
+    for name in category_names:
+        name = name.strip()
+        if name:
+            category, _ = Category.objects.get_or_create(name=name)
+            course.categories.add(category)
+
+    return JsonResponse({'status': 'ok', 'course_id': course.pk})
+
+
+@require_POST
+@csrf_protect
+def upload_course_image(request):
+
+
+    if request.user.is_authenticated:
+        course = Course
+        image_file = request.FILES.get('course_image')
+        if image_file:
+            course.course_picture.save(image_file.name, image_file)
+            return JsonResponse({
+                'status': 'ok',
+                'image_url': course.course_picture.url
+            })
+    return redirect('main/courses')  # Перенаправление на страницу профиля
+
+
+@csrf_protect
+@ensure_csrf_cookie
+def category_autocomplete(request):
+    query = request.GET.get('q', '')
+    if query:
+        categories = Category.objects.filter(name__istartswith=query).values_list('name', flat=True)[:10]
+    else:
+        categories = []
+    return JsonResponse(list(categories), safe=False)
+
+
+@csrf_protect
+def check_category(request):
+    query = request.GET.get('q', '').strip()
+    exists = Category.objects.filter(name__iexact=query).exists()
+    return JsonResponse({'exists': exists})
 
 
 def clear_DB():

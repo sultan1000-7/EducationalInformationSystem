@@ -122,8 +122,9 @@ header {
 /* ===== ПРАВАЯ СЕКЦИЯ ===== */
 .right-section {
     /*margin-right: 300px;*/
+    display: flex;
     width: 40%;
-    text-align: center;
+    text-align: right;
     max-width: 400px;
 }
 .right-section h2 {

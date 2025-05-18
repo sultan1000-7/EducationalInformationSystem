@@ -21,10 +21,11 @@
             <span class="username-display">{{ user.username }}</span>
         </div>
         <div class="user-menu">
+            {% if user.is_authenticated %}
             <div class="profile-icon" onclick="toggleDropdown()">
                 <img src="
-                    {% if profile_picture_url %}
-                        {{ profile_picture_url }}
+                    {% if user_profile.profile_picture.url %}
+                        {{ user_profile.profile_picture.url }}
                     {% else %}
                         {% static 'img/user.png' %}
                     {% endif %}" alt="Профиль">
@@ -38,6 +39,8 @@
                     <button type="submit">Выйти</button>
                 </form>
             </div>
+        {% else %}
+        {% endif %}
         </div>
     </div>
 </header>
