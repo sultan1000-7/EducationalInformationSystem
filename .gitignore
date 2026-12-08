@@ -2,5 +2,12 @@
 __pycache__/
 *.py[cod]
 .env
-db.sqlite3
-media/profile_pictures/profile_*
+*.sqlite3
+*.sqlite3-*
+media/
+staticfiles/
+backups/
+.pytest_cache/
+.coverage
+.idea/
+.DS_Store
