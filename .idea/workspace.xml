@@ -5,17 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fe1e1e1d-47cd-4647-995b-e2538eab7f97" name="Changes" comment="Созданы страница с курсами и создания курсов. Обновлена модель курсов БД.">
+      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/EducationalInformationSystem.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/EducationalInformationSystem.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EIS/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/EducationalInformationSystem/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/EIS/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/EIS/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/create_course.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/create_course.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/profile.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/profile.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/js/create_course.js" beforeDir="false" afterPath="$PROJECT_DIR$/static/js/create_course.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/courses.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/courses.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/create_course.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/create_course.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/profile.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,20 +44,17 @@
     &quot;assignee&quot;: &quot;sultan1000-7&quot;
   }
 }</component>
-  <component name="GithubDefaultAccount">
-    <option name="defaultAccountId" value="d94dcc82-e212-4d8a-a778-a73832bb2821" />
-  </component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/sultan1000-7/EducationalInformationSystem.git&quot;,
-    &quot;accountId&quot;: &quot;d94dcc82-e212-4d8a-a778-a73832bb2821&quot;
+    &quot;url&quot;: &quot;https://github.com/sultan1000-7/EducationalInformationSystem&quot;,
+    &quot;accountId&quot;: &quot;acee5025-9506-455c-92ad-6810a6877626&quot;
   }
 }</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
   <component name="ProjectId" id="2rcmwhDl8A6gq83Ym3Wzks1dXcg" />
-  <component name="ProjectLevelVcsManager">
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
     <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="ProjectViewState">
@@ -77,6 +69,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.pycharm.django.structure.promotion.once.per.project&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
     &quot;git-widget-placeholder&quot;: &quot;sultan-v3&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/sulta/PycharmProjects/EducationalInformationSystem/media/course_picture&quot;,
@@ -117,9 +110,8 @@
         <env name="DJANGO_SETTINGS_MODULE" value="EducationalInformationSystem.settings" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.13" />
       <option name="WORKING_DIRECTORY" value="" />
-      <option name="IS_MODULE_SDK" value="false" />
+      <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="launchJavascriptDebuger" value="false" />
@@ -137,8 +129,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-6a121458b545-JavaScript-PY-251.25410.159" />
-        <option value="bundled-python-sdk-e0ed3721d81e-36ea0e71a18c-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-251.25410.159" />
+        <option value="bundled-js-predefined-d6986cc7102b-deb605915726-JavaScript-PY-243.22562.220" />
+        <option value="bundled-python-sdk-0fc6c617c4bd-9a18a617cbe4-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-243.22562.220" />
       </set>
     </attachedChunks>
   </component>
@@ -187,6 +179,16 @@
       <workItem from="1747301907230" duration="9407000" />
       <workItem from="1747386204675" duration="10185000" />
       <workItem from="1747561703352" duration="13252000" />
+      <workItem from="1747924112643" duration="923000" />
+      <workItem from="1750279817303" duration="1951000" />
+      <workItem from="1750586982049" duration="57000" />
+      <workItem from="1750670569105" duration="688000" />
+      <workItem from="1753692446422" duration="36000" />
+      <workItem from="1760442689006" duration="1223000" />
+      <workItem from="1760696911443" duration="1230000" />
+      <workItem from="1792502477211" duration="173000" />
+      <workItem from="1796200625663" duration="1455000" />
+      <workItem from="1796215378527" duration="12000" />
     </task>
     <task id="LOCAL-00001" summary="first">
       <option name="closed" value="true" />

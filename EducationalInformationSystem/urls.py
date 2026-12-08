@@ -34,6 +34,7 @@ urlpatterns = [
     path('profile/update/', views.update_profile, name='update_profile'),
     path('profile/update-image/', views.update_profile_image, name='update_profile_image'),
     path('main/courses/', views.courses, name='courses'),
+    path('main/courses/demo/', views.learning_demo, name='learning_demo'),
     path('main/courses/add/', views.add_course, name='add_course'),
     path('main/courses/add/category-autocomplete/', views.category_autocomplete, name='category_autocomplete'),
     path('main/courses/check-category/', views.check_category , name='check_category'),

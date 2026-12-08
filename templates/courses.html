@@ -56,6 +56,10 @@
         {% endif %}
     </section>
 
+    <section style="padding: 0 24px 24px; text-align:center;">
+        <p>Демонстрационный учебный модуль: «Основы Python».</p>
+        <a href="{% url 'learning_demo' %}" class="start-button">Открыть учебный модуль</a>
+    </section>
     <section class="course-list">
         {% for course in courses %}
             <div class="course-card">
@@ -65,7 +69,7 @@
                     <h3>{{ course.title }}</h3>
                     <p>{{ course.description|truncatewords:15 }}</p>
                 </div>
-                <a class="start-button">Перейти</a>
+                <span class="start-button" aria-disabled="true" style="opacity:.65;cursor:default">Материал пока недоступен</span>
             </div>
         {% empty %}
             <p>Пока нет доступных курсов.</p>

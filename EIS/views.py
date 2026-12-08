@@ -278,3 +278,9 @@ def check_category(request):
 
 def clear_DB():
     User.objects.filter(is_staff=False, is_superuser=False).delete()
+
+
+@require_GET
+def learning_demo(request):
+    """Isolated public prototype; no student data or database writes."""
+    return render(request, "learning_demo.html")
