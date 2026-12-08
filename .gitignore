@@ -11,3 +11,5 @@ backups/
 .coverage
 .idea/
 .DS_Store
+
+*.sqlite3.bak

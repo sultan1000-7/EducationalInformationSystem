@@ -16,7 +16,7 @@ urlpatterns = [
     path('profile/', RedirectView.as_view(pattern_name='accounts:profile')),
     path('main/courses/', RedirectView.as_view(pattern_name='courses:list')),
     path('main/courses/add/', RedirectView.as_view(pattern_name='courses:create')),
-    path('main/courses/demo/', RedirectView.as_view(pattern_name='learning:demo')),
+    path('main/courses/demo/', RedirectView.as_view(pattern_name='courses:list')),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

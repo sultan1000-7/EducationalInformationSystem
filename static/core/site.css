@@ -7,6 +7,12 @@
   --border:#dce3ed;
   --brand:#335fc9;
   --brand-dark:#2448a1;
+  --brand-soft:#eef3ff;
+  --brand-tint:#e8eefc;
+  --success-bg:#e8f7ed;
+  --success-ink:#23613b;
+  --error-bg:#fff0ee;
+  --error-ink:#9e2920;
   --radius:14px;
   font-family:Inter,Segoe UI,Arial,sans-serif;
   font-size:16px}
@@ -120,7 +126,7 @@ main.container {
 .hero {
   padding:48px 42px;
   border-radius:20px;
-  background:#e8eefc;
+  background:var(--brand-tint);
   border:1px solid #d5e0f6;
   margin-bottom:24px}
 .hero h1 {
@@ -165,18 +171,11 @@ main.container {
   align-self:start}
 .page-heading {
   margin-bottom:26px}
-.split,.demo-banner {
+.split {
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:20px}
-.demo-banner {
-  background:#eef3ff;
-  margin-bottom:25px}
-.demo-banner h2 {
-  margin-top:8px}
-.demo-banner p {
-  margin-bottom:0}
 .muted,.help {
   color:var(--muted)}
 .help {
@@ -245,13 +244,13 @@ main.container {
   padding:12px 16px;
   margin-bottom:16px}
 .notice.success {
-  background:#e8f7ed;
+  background:var(--success-bg);
   border-color:#c3e7d0;
-  color:#23613b}
+  color:var(--success-ink)}
 .notice.error {
-  background:#fff0ee;
+  background:var(--error-bg);
   border-color:#efc9c4;
-  color:#9e2920}
+  color:var(--error-ink)}
 .back {
   display:inline-block;
   margin-bottom:18px;
@@ -298,10 +297,12 @@ main.container {
   padding:20px}
 .two,.course-grid {
   grid-template-columns:1fr}
-.split,.demo-banner {
+.split {
   align-items:flex-start;
   flex-direction:column}
 .nav-account {
   gap:8px}
 .brand small {
   display:none}}
+/* Shared course components */
+.syllabus{padding-left:22px}.syllabus li{padding:12px 0;border-bottom:1px solid var(--border)}.syllabus li span{display:block;font-size:13px}.course-cta{margin-top:22px}.course-card .tag{align-self:flex-start}.course-card .cover{background:var(--bg)}

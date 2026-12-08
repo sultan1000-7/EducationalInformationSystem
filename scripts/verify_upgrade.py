@@ -1,5 +1,6 @@
 """Migrate an isolated SQLite copy and compare the old records. Never modifies the source."""
 import argparse
+from contextlib import closing
 import os
 from pathlib import Path
 import sqlite3
@@ -12,7 +13,7 @@ TABLES = ('auth_user', 'EIS_userprofile', 'EIS_course', 'EIS_category', 'EIS_cou
 
 
 def snapshot(path):
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db:
         result = {}
         for table in TABLES:
             columns = [row[1] for row in db.execute(f'PRAGMA table_info({table})')]
@@ -32,7 +33,10 @@ def main():
         parser.error('Database file does not exist.')
     with tempfile.TemporaryDirectory() as temporary:
         copy = Path(temporary) / 'upgrade.sqlite3'
-        with sqlite3.connect(args.database.resolve().as_uri() + '?mode=ro', uri=True) as source, sqlite3.connect(copy) as target:
+        with (
+            closing(sqlite3.connect(args.database.resolve().as_uri() + '?mode=ro', uri=True)) as source,
+            closing(sqlite3.connect(copy)) as target,
+        ):
             source.backup(target)
         before = snapshot(copy)
         env = {**os.environ, 'DJANGO_DB_PATH': str(copy), 'DJANGO_DEBUG': '1'}
@@ -57,7 +61,7 @@ def main():
         for key, old in before['content_types'].items():
             if after['content_types'].get(key) != mapping.get(old, old):
                 raise RuntimeError('Content type ID changed unexpectedly.')
-        with sqlite3.connect(copy) as db:
+        with closing(sqlite3.connect(copy)) as db:
             if db.execute('PRAGMA integrity_check').fetchone()[0] != 'ok' or db.execute('PRAGMA foreign_key_check').fetchall():
                 raise RuntimeError('SQLite integrity or foreign key check failed.')
         print('Upgrade verified. Source database was not modified.')

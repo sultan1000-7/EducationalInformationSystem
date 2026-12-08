@@ -16,7 +16,7 @@ INSTALLED_APPS = [
     'django.contrib.admin', 'django.contrib.auth', 'django.contrib.contenttypes',
     'django.contrib.sessions', 'django.contrib.messages', 'django.contrib.staticfiles',
     'apps.legacy.apps.LegacyConfig', 'apps.core', 'apps.accounts.apps.AccountsConfig',
-    'apps.courses', 'apps.learning',
+    'apps.courses', 'apps.learning.apps.LearningConfig',
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware', 'django.contrib.sessions.middleware.SessionMiddleware',
