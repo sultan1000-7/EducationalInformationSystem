@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Вход · DGU Lingo{% endblock %}
+{% block content %}<section class="panel narrow"><div class="eyebrow">Личный кабинет</div><h1>Вход</h1><p class="muted">Войдите в свою учётную запись.</p><form method="post">{% csrf_token %}{% include 'includes/form_fields.html' %}<input type="hidden" name="next" value="{{ next }}"><button class="button" type="submit">Войти</button></form><p class="muted">Нет аккаунта? <a href="{% url 'accounts:register' %}">Зарегистрироваться</a></p></section>{% endblock %}
